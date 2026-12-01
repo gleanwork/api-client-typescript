@@ -13,6 +13,7 @@ import { clientChatRetrieve } from "../funcs/clientChatRetrieve.js";
 import { clientChatRetrieveApplication } from "../funcs/clientChatRetrieveApplication.js";
 import { clientChatRetrieveFile } from "../funcs/clientChatRetrieveFile.js";
 import { clientChatRetrieveFiles } from "../funcs/clientChatRetrieveFiles.js";
+import { clientChatRetrieveImage } from "../funcs/clientChatRetrieveImage.js";
 import { clientChatUploadFiles } from "../funcs/clientChatUploadFiles.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as components from "../models/components/index.js";
@@ -219,6 +220,23 @@ export class ClientChat extends ClientSDK {
       this,
       fileId,
       preview,
+      options,
+    ));
+  }
+
+  /**
+   * Download a document image
+   *
+   * @remarks
+   * Download an image from an indexed document, such as an image linked in a chat response. Chat responses link these images as `/api/v1/images?key=<key>`; pass the same key here. Returns the image bytes with a Content-Type header matching the image format. Only document images are supported, and the caller must have access to the source document.
+   */
+  async retrieveImage(
+    key: string,
+    options?: RequestOptions,
+  ): Promise<ReadableStream<Uint8Array>> {
+    return unwrapAsync(clientChatRetrieveImage(
+      this,
+      key,
       options,
     ));
   }
