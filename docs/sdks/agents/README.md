@@ -18,7 +18,7 @@
 
 ## create
 
-Create and publish an agent from its complete definition.
+Create an agent from its complete definition. The agent is published unless `draft` is true.
 
 
 ### Example Usage
@@ -306,7 +306,7 @@ import {
 
 ## update
 
-Update and publish an agent. Supplied fields replace their saved values and omitted fields are kept.
+Update an agent. Supplied fields replace their saved values, and omitted fields are kept. Updates to a published agent are published. Updates to a draft agent stay in its draft until `draft` is false.
 
 
 ### Example Usage
