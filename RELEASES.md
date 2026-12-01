@@ -1159,3 +1159,13 @@ Based on:
 - [typescript v0.21.1] .
 ### Releases
 - [NPM v0.21.1] https://www.npmjs.com/package/@gleanwork/api-client/v/0.21.1 - .
+
+## 2026-12-01 00:45:29
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.813.1 (2.969.4) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [typescript v0.21.2] .
+### Releases
+- [NPM v0.21.2] https://www.npmjs.com/package/@gleanwork/api-client/v/0.21.2 - .

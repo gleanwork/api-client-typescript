@@ -70,21 +70,27 @@ export type PlatformAgentUpdateRequest = {
    */
   instructions?: string | undefined;
   /**
-   * Skills defined inline.
+   * Skills defined inline. The supplied list replaces the entire saved list.
+   *
+   * @remarks
    */
   skills?: Array<PlatformAgentSkill> | undefined;
   /**
-   * Published artifacts referenced by platform ID. Their content is not inlined in `skills` or `subagents`.
+   * Published artifacts referenced by platform ID. Their content is not inlined in `skills` or `subagents`. The supplied list replaces the entire saved list.
    *
    * @remarks
    */
   dependencies?: Array<PlatformAgentDependency> | undefined;
   /**
-   * Tool providers and the subset of their tools available to the agent.
+   * Tool providers and the subset of their tools available to the agent. The supplied list replaces the entire saved list.
+   *
+   * @remarks
    */
   tools?: Array<PlatformAgentToolset> | undefined;
   /**
-   * Glean Search configuration. Send `null` to turn off Glean Search.
+   * Glean Search configuration. The supplied object replaces the entire saved configuration, including `datasource_instances` and `urls`, so omitted fields are not kept. Send `null` to turn off Glean Search.
+   *
+   * @remarks
    */
   glean_search_config?: PlatformAgentGleanSearchConfig | null | undefined;
   /**
@@ -92,7 +98,9 @@ export type PlatformAgentUpdateRequest = {
    */
   model?: PlatformAgentLlmModel | undefined;
   /**
-   * Service credentials the agent uses to call tools.
+   * Service credentials the agent uses to call tools. The supplied list replaces the entire saved list.
+   *
+   * @remarks
    */
   service_credentials?: Array<PlatformAgentServiceCredential> | undefined;
   /**
@@ -100,7 +108,7 @@ export type PlatformAgentUpdateRequest = {
    */
   channels?: PlatformAgentChannels | undefined;
   /**
-   * Subagents the agent dispatches work to. Subagents cannot contain subagents. Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
+   * Subagents the agent dispatches work to. Subagents cannot contain subagents. The supplied list replaces the entire saved list, so saved subagents left out are removed. Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
    *
    * @remarks
    */

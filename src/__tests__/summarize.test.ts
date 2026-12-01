@@ -19,11 +19,10 @@ test("Summarize Summarize", async () => {
   const result = await glean.client.documents.summarize({
     documentSpecs: [
       {
-        ugcType: "ANNOUNCEMENTS",
-        contentId: 634958,
+        url: "https://dim-glider.com/",
       },
       {
-        url: "https://internal-sustenance.info/",
+        id: "<id>",
       },
     ],
   });
