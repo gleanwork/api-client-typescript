@@ -188,6 +188,24 @@ const clientChatRetrieveFile =
       })).then((module) => module.clientChatRetrieveFile(...args).$inspect()),
     )) as typeof import("../funcs/clientChatRetrieveFile.js").clientChatRetrieveFile;
 
+let clientChatRetrieveImage$module:
+  | Promise<typeof import("../funcs/clientChatRetrieveImage.js")>
+  | undefined;
+const clientChatRetrieveImage =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/clientChatRetrieveImage.js").clientChatRetrieveImage
+    >
+  ) =>
+    new APIPromise(
+      (clientChatRetrieveImage$module ??= import(
+        "../funcs/clientChatRetrieveImage.js"
+      ).catch((error: unknown) => {
+        clientChatRetrieveImage$module = undefined;
+        throw error;
+      })).then((module) => module.clientChatRetrieveImage(...args).$inspect()),
+    )) as typeof import("../funcs/clientChatRetrieveImage.js").clientChatRetrieveImage;
+
 let clientChatCreateStream$module:
   | Promise<typeof import("../funcs/clientChatCreateStream.js")>
   | undefined;
@@ -407,6 +425,23 @@ export class ClientChat extends ClientSDK {
       this,
       fileId,
       preview,
+      options,
+    ));
+  }
+
+  /**
+   * Download a document image
+   *
+   * @remarks
+   * Download an image from an indexed document, such as an image linked in a chat response. Chat responses link these images as `/api/v1/images?key=<key>`; pass the same key here. Returns the image bytes with a Content-Type header matching the image format. Only document images are supported, and the caller must have access to the source document.
+   */
+  async retrieveImage(
+    key: string,
+    options?: RequestOptions,
+  ): Promise<ReadableStream<Uint8Array>> {
+    return unwrapAsync(clientChatRetrieveImage(
+      this,
+      key,
       options,
     ));
   }

@@ -309,6 +309,10 @@ For more information on obtaining the appropriate token type, please contact you
 * [respondToRun](docs/sdks/agents/README.md#respondtorun) - Respond to agent run approvals
 * [createRunStream](docs/sdks/agents/README.md#createrunstream) - Create a streaming agent run
 
+### [Anonymousauthtokens](docs/sdks/anonymousauthtokens/README.md)
+
+* [create](docs/sdks/anonymousauthtokens/README.md#create) - Create an anonymous auth token
+
 ### [Chat](docs/sdks/chat/README.md)
 
 * [create](docs/sdks/chat/README.md#create) - Create a chat response
@@ -364,6 +368,7 @@ For more information on obtaining the appropriate token type, please contact you
 * [retrieveFiles](docs/sdks/clientchat/README.md#retrievefiles) - Get files uploaded by a user for Chat
 * [deleteFiles](docs/sdks/clientchat/README.md#deletefiles) - Delete files uploaded by a user for chat
 * [retrieveFile](docs/sdks/clientchat/README.md#retrievefile) - Download a chat file
+* [retrieveImage](docs/sdks/clientchat/README.md#retrieveimage) - Download a document image
 * [createStream](docs/sdks/clientchat/README.md#createstream) - Chat
 
 ### [Client.Collections](docs/sdks/collections/README.md)
@@ -555,6 +560,10 @@ For more information on obtaining the appropriate token type, please contact you
 * [bulkIndex](docs/sdks/indexingshortcuts/README.md#bulkindex) - Bulk index external shortcuts
 * [upload](docs/sdks/indexingshortcuts/README.md#upload) - Upload shortcuts
 
+### [Models](docs/sdks/models/README.md)
+
+* [list](docs/sdks/models/README.md#list) - List models
+
 ### [Search](docs/sdks/search/README.md)
 
 * [query](docs/sdks/search/README.md#query) - Search
@@ -630,6 +639,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`agentsRespondToRun`](docs/sdks/agents/README.md#respondtorun) - Respond to agent run approvals
 - [`agentsSearch`](docs/sdks/agents/README.md#search) - Search agents
 - [`agentsUpdate`](docs/sdks/agents/README.md#update) - Update agent
+- [`anonymousauthtokensCreate`](docs/sdks/anonymousauthtokens/README.md#create) - Create an anonymous auth token
 - [`chatCancel`](docs/sdks/chat/README.md#cancel) - Cancel a chat
 - [`chatCreate`](docs/sdks/chat/README.md#create) - Create a chat response
 - [`chatCreateStream`](docs/sdks/chat/README.md#createstream) - Create a streaming chat response
@@ -659,6 +669,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`clientChatRetrieveApplication`](docs/sdks/clientchat/README.md#retrieveapplication) - Gets the metadata for a custom Chat application
 - [`clientChatRetrieveFile`](docs/sdks/clientchat/README.md#retrievefile) - Download a chat file
 - [`clientChatRetrieveFiles`](docs/sdks/clientchat/README.md#retrievefiles) - Get files uploaded by a user for Chat
+- [`clientChatRetrieveImage`](docs/sdks/clientchat/README.md#retrieveimage) - Download a document image
 - [`clientChatUploadFiles`](docs/sdks/clientchat/README.md#uploadfiles) - Upload files for Chat
 - [`clientCollectionsAddItems`](docs/sdks/collections/README.md#additems) - Add Collection item
 - [`clientCollectionsCreate`](docs/sdks/collections/README.md#create) - Create Collection
@@ -770,6 +781,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`indexingPermissionsUpdatePermissions`](docs/sdks/permissions/README.md#updatepermissions) - Update document permissions
 - [`indexingShortcutsBulkIndex`](docs/sdks/indexingshortcuts/README.md#bulkindex) - Bulk index external shortcuts
 - [`indexingShortcutsUpload`](docs/sdks/indexingshortcuts/README.md#upload) - Upload shortcuts
+- [`modelsList`](docs/sdks/models/README.md#list) - List models
 - [`searchListFilters`](docs/sdks/search/README.md#listfilters) - List search filters
 - [`searchQuery`](docs/sdks/search/README.md#query) - Search
 - [`skillsCreate`](docs/sdks/skills/README.md#create) - Create skill
@@ -851,6 +863,7 @@ To learn about this feature and how to get started, check
 - [`useAgentsRespondToRunMutation`](docs/sdks/agents/README.md#respondtorun) - Respond to agent run approvals
 - [`useAgentsSearchMutation`](docs/sdks/agents/README.md#search) - Search agents
 - [`useAgentsUpdateMutation`](docs/sdks/agents/README.md#update) - Update agent
+- [`useAnonymousauthtokensCreateMutation`](docs/sdks/anonymousauthtokens/README.md#create) - Create an anonymous auth token
 - [`useChatCancelMutation`](docs/sdks/chat/README.md#cancel) - Cancel a chat
 - [`useChatCreateMutation`](docs/sdks/chat/README.md#create) - Create a chat response
 - [`useChatCreateStreamMutation`](docs/sdks/chat/README.md#createstream) - Create a streaming chat response
@@ -879,6 +892,7 @@ To learn about this feature and how to get started, check
 - [`useClientChatRetrieveApplicationMutation`](docs/sdks/clientchat/README.md#retrieveapplication) - Gets the metadata for a custom Chat application
 - [`useClientChatRetrieveFile`](docs/sdks/clientchat/README.md#retrievefile) - Download a chat file
 - [`useClientChatRetrieveFilesMutation`](docs/sdks/clientchat/README.md#retrievefiles) - Get files uploaded by a user for Chat
+- [`useClientChatRetrieveImage`](docs/sdks/clientchat/README.md#retrieveimage) - Download a document image
 - [`useClientChatRetrieveMutation`](docs/sdks/clientchat/README.md#retrieve) - Retrieves a Chat
 - [`useClientChatUploadFilesMutation`](docs/sdks/clientchat/README.md#uploadfiles) - Upload files for Chat
 - [`useClientCollectionsAddItemsMutation`](docs/sdks/collections/README.md#additems) - Add Collection item
@@ -991,6 +1005,7 @@ To learn about this feature and how to get started, check
 - [`useIndexingPermissionsUpdatePermissionsMutation`](docs/sdks/permissions/README.md#updatepermissions) - Update document permissions
 - [`useIndexingShortcutsBulkIndexMutation`](docs/sdks/indexingshortcuts/README.md#bulkindex) - Bulk index external shortcuts
 - [`useIndexingShortcutsUploadMutation`](docs/sdks/indexingshortcuts/README.md#upload) - Upload shortcuts
+- [`useModelsList`](docs/sdks/models/README.md#list) - List models
 - [`useSearchListFilters`](docs/sdks/search/README.md#listfilters) - List search filters
 - [`useSearchQueryMutation`](docs/sdks/search/README.md#query) - Search
 - [`useSkillsCreateMutation`](docs/sdks/skills/README.md#create) - Create skill

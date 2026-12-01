@@ -6,11 +6,13 @@
 import { ClientSDK } from "../lib/sdks.js";
 import { Admin } from "./admin.js";
 import { Agents } from "./agents.js";
+import { Anonymousauthtokens } from "./anonymousauthtokens.js";
 import { Chat } from "./chat.js";
 import { Client } from "./client.js";
 import { Departments } from "./departments.js";
 import { Documents } from "./documents.js";
 import { Indexing } from "./indexing.js";
+import { Models } from "./models.js";
 import { Search } from "./search.js";
 import { Skills } from "./skills.js";
 import { Triggers } from "./triggers.js";
@@ -25,6 +27,11 @@ export class Glean extends ClientSDK {
   private _chat?: Chat;
   get chat(): Chat {
     return (this._chat ??= new Chat(this._options));
+  }
+
+  private _models?: Models;
+  get models(): Models {
+    return (this._models ??= new Models(this._options));
   }
 
   private _skills?: Skills;
@@ -45,6 +52,13 @@ export class Glean extends ClientSDK {
   private _departments?: Departments;
   get departments(): Departments {
     return (this._departments ??= new Departments(this._options));
+  }
+
+  private _anonymousauthtokens?: Anonymousauthtokens;
+  get anonymousauthtokens(): Anonymousauthtokens {
+    return (this._anonymousauthtokens ??= new Anonymousauthtokens(
+      this._options,
+    ));
   }
 
   private _users?: Users;
