@@ -17,7 +17,7 @@ import {
  */
 export type PlatformListIdpGroupsResponse = {
   /**
-   * The IdP groups on this page, ordered by display_name and then by idp_group_id.
+   * The IdP groups on this page, ordered by display_name and then by idp_group_id. Only about the first 2 KB of a name is compared, less when idp_group_id is long, so names that share that leading part are ordered by idp_group_id.
    *
    * @remarks
    */

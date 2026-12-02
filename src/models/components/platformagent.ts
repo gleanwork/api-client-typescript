@@ -126,6 +126,12 @@ export type PlatformAgent = {
    */
   trigger?: PlatformAgentTrigger | undefined;
   /**
+   * Whether the agent is an unpublished draft that has never been published. Omitted for a published agent.
+   *
+   * @remarks
+   */
+  is_draft?: boolean | undefined;
+  /**
    * A lightweight reference to a person, used where a payload merely points at someone.
    */
   created_by?: PlatformPersonReference | undefined;
@@ -168,6 +174,7 @@ export const PlatformAgent$inboundSchema: z.ZodType<
     channels: PlatformAgentChannels$inboundSchema.optional(),
     subagents: z.array(PlatformSubagent$inboundSchema).optional(),
     trigger: PlatformAgentTrigger$inboundSchema.optional(),
+    is_draft: z.boolean().optional(),
     created_by: PlatformPersonReference$inboundSchema.optional(),
     updated_by: PlatformPersonReference$inboundSchema.optional(),
     created_at: z.string().datetime({ offset: true }).transform(v =>
