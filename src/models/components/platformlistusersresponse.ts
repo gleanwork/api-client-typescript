@@ -14,7 +14,9 @@ import { PlatformUser, PlatformUser$inboundSchema } from "./platformuser.js";
  */
 export type PlatformListUsersResponse = {
   /**
-   * The users on this page, ordered by display_name and then by user_id.
+   * The users on this page, ordered by display_name and then by user_id. Only about the first 2 KB of a name is compared, less when user_id is long, so names that share that leading part are ordered by user_id.
+   *
+   * @remarks
    */
   results: Array<PlatformUser>;
   /**
