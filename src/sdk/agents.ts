@@ -11,6 +11,8 @@ import { agentsDelete } from "../funcs/agentsDelete.js";
 import { agentsGet } from "../funcs/agentsGet.js";
 import { agentsGetRun } from "../funcs/agentsGetRun.js";
 import { agentsGetSchemas } from "../funcs/agentsGetSchemas.js";
+import { agentsGetVersion } from "../funcs/agentsGetVersion.js";
+import { agentsListVersions } from "../funcs/agentsListVersions.js";
 import { agentsRespondToRun } from "../funcs/agentsRespondToRun.js";
 import { agentsSearch } from "../funcs/agentsSearch.js";
 import { agentsUpdate } from "../funcs/agentsUpdate.js";
@@ -25,7 +27,7 @@ export class Agents extends ClientSDK {
    * Create agent
    *
    * @remarks
-   * Create and publish an agent from its complete definition.
+   * Create an agent from its complete definition. The agent is published unless `draft` is true.
    */
   async create(
     request: components.PlatformAgentCreateRequest,
@@ -76,7 +78,7 @@ export class Agents extends ClientSDK {
    * Update agent
    *
    * @remarks
-   * Update and publish an agent. Supplied fields replace their saved values and omitted fields are kept.
+   * Update an agent. Supplied fields replace their saved values, and omitted fields are kept. Updates to a published agent are published. Updates to a draft agent stay in its draft until `draft` is false.
    */
   async update(
     platformAgentUpdateRequest: components.PlatformAgentUpdateRequest,
@@ -201,6 +203,46 @@ export class Agents extends ClientSDK {
       this,
       platformAgentRunResponsesRequest,
       agentId,
+      options,
+    ));
+  }
+
+  /**
+   * List agent versions
+   *
+   * @remarks
+   * List saved versions of an agent, newest first. Requires permission to edit the agent.
+   */
+  async listVersions(
+    agentId: string,
+    pageSize?: number | undefined,
+    cursor?: string | undefined,
+    options?: RequestOptions,
+  ): Promise<components.PlatformAgentVersionsListResponse> {
+    return unwrapAsync(agentsListVersions(
+      this,
+      agentId,
+      pageSize,
+      cursor,
+      options,
+    ));
+  }
+
+  /**
+   * Get agent version
+   *
+   * @remarks
+   * Retrieve a saved version of an agent, including the complete agent it saved.
+   */
+  async getVersion(
+    agentId: string,
+    versionId: string,
+    options?: RequestOptions,
+  ): Promise<components.PlatformAgentVersionGetResponse> {
+    return unwrapAsync(agentsGetVersion(
+      this,
+      agentId,
+      versionId,
       options,
     ));
   }

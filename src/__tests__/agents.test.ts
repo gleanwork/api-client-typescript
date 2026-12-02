@@ -216,3 +216,29 @@ test("Agents Platform Agents Update", async () => {
   }, "{agent_id}");
   expect(result).toBeDefined();
 });
+
+test("Agents Platform Agents List Versions", async () => {
+  const testHttpClient = createTestHTTPClient("platform-agents-list-versions");
+
+  const glean = new Glean({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    apiToken: process.env["GLEAN_API_TOKEN"] ?? "value",
+  });
+
+  const result = await glean.agents.listVersions("{agent_id}");
+  expect(result).toBeDefined();
+});
+
+test("Agents Platform Agents Get Version", async () => {
+  const testHttpClient = createTestHTTPClient("platform-agents-get-version");
+
+  const glean = new Glean({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    apiToken: process.env["GLEAN_API_TOKEN"] ?? "value",
+  });
+
+  const result = await glean.agents.getVersion("{agent_id}", "{version_id}");
+  expect(result).toBeDefined();
+});

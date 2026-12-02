@@ -88,6 +88,8 @@ export * from "./platformagentsdelete.js";
 export * from "./platformagentsget.js";
 export * from "./platformagentsgetrun.js";
 export * from "./platformagentsgetschemas.js";
+export * from "./platformagentsgetversion.js";
+export * from "./platformagentslistversions.js";
 export * from "./platformagentsupdate.js";
 export * from "./platformchatcancel.js";
 export * from "./platformchatcreate.js";

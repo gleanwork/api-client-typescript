@@ -19,6 +19,8 @@ export * from "./agentsDelete.js";
 export * from "./agentsGet.js";
 export * from "./agentsGetRun.js";
 export * from "./agentsGetSchemas.js";
+export * from "./agentsGetVersion.js";
+export * from "./agentsListVersions.js";
 export * from "./agentsRespondToRun.js";
 export * from "./agentsSearch.js";
 export * from "./agentsUpdate.js";
