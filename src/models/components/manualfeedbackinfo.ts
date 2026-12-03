@@ -28,6 +28,7 @@ export const ManualFeedbackInfoSource = {
   GeneratedQAndA: "GENERATED_Q_AND_A",
   InlineMenu: "INLINE_MENU",
   NativeResult: "NATIVE_RESULT",
+  NeedToKnow: "NEED_TO_KNOW",
   Prism: "PRISM",
   QAndA: "Q_AND_A",
   RelatedQuestions: "RELATED_QUESTIONS",

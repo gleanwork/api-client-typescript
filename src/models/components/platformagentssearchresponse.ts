@@ -11,9 +11,17 @@ import { PlatformAgent, PlatformAgent$inboundSchema } from "./platformagent.js";
 
 export type PlatformAgentsSearchResponse = {
   /**
-   * Agents matching the search request.
+   * Agents on this page that match the search request.
    */
   agents: Array<PlatformAgent>;
+  /**
+   * Whether more matching agents are available after this page.
+   */
+  has_more: boolean;
+  /**
+   * Opaque cursor for the next page; null or absent when has_more is false.
+   */
+  next_cursor?: string | null | undefined;
   /**
    * Platform-generated request ID for support correlation.
    */
@@ -28,6 +36,8 @@ export const PlatformAgentsSearchResponse$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     agents: z.array(PlatformAgent$inboundSchema),
+    has_more: z.boolean(),
+    next_cursor: z.nullable(z.string()).optional(),
     request_id: z.string(),
   })
 );
