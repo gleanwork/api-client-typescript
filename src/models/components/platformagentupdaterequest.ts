@@ -117,6 +117,12 @@ export type PlatformAgentUpdateRequest = {
    * How the agent is invoked. Applies to top-level agents only.
    */
   trigger?: PlatformAgentTrigger | undefined;
+  /**
+   * Whether the update is saved as an unpublished draft. Defaults to the agent's current state. `false` publishes a draft agent. `true` isn't allowed for a published agent.
+   *
+   * @remarks
+   */
+  draft?: boolean | undefined;
 };
 
 /** @internal */
@@ -138,6 +144,7 @@ export type PlatformAgentUpdateRequest$Outbound = {
   channels?: PlatformAgentChannels$Outbound | undefined;
   subagents?: Array<PlatformSubagent$Outbound> | undefined;
   trigger?: PlatformAgentTrigger$Outbound | undefined;
+  draft?: boolean | undefined;
 };
 
 /** @internal */
@@ -162,6 +169,7 @@ export const PlatformAgentUpdateRequest$outboundSchema: z.ZodType<
     channels: PlatformAgentChannels$outboundSchema.optional(),
     subagents: z.array(PlatformSubagent$outboundSchema).optional(),
     trigger: PlatformAgentTrigger$outboundSchema.optional(),
+    draft: z.boolean().optional(),
   })
 );
 
