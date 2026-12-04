@@ -17,7 +17,7 @@ import {
  */
 export type PlatformListDepartmentsResponse = {
   /**
-   * The departments on this page, ordered by display_name and then by department_id.
+   * The departments on this page, ordered by display_name and then by department_id. Only about the first 2 KB of a name is compared, less when department_id is long, so names that share that leading part are ordered by department_id.
    *
    * @remarks
    */

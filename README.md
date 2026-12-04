@@ -303,10 +303,15 @@ For more information on obtaining the appropriate token type, please contact you
 * [update](docs/sdks/agents/README.md#update) - Update agent
 * [delete](docs/sdks/agents/README.md#delete) - Delete agent
 * [getSchemas](docs/sdks/agents/README.md#getschemas) - Get agent schemas
+* [listRuns](docs/sdks/agents/README.md#listruns) - List agent runs
 * [createRun](docs/sdks/agents/README.md#createrun) - Create agent run
 * [getRun](docs/sdks/agents/README.md#getrun) - Get agent run
 * [cancelRun](docs/sdks/agents/README.md#cancelrun) - Cancel an agent run
 * [respondToRun](docs/sdks/agents/README.md#respondtorun) - Respond to agent run approvals
+* [listVersions](docs/sdks/agents/README.md#listversions) - List agent versions
+* [createVersion](docs/sdks/agents/README.md#createversion) - Create agent version
+* [getVersion](docs/sdks/agents/README.md#getversion) - Get agent version
+* [deleteVersion](docs/sdks/agents/README.md#deleteversion) - Delete agent version
 * [createRunStream](docs/sdks/agents/README.md#createrunstream) - Create a streaming agent run
 
 ### [Anonymousauthtokens](docs/sdks/anonymousauthtokens/README.md)
@@ -632,10 +637,15 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`agentsCreate`](docs/sdks/agents/README.md#create) - Create agent
 - [`agentsCreateRun`](docs/sdks/agents/README.md#createrun) - Create agent run
 - [`agentsCreateRunStream`](docs/sdks/agents/README.md#createrunstream) - Create a streaming agent run
+- [`agentsCreateVersion`](docs/sdks/agents/README.md#createversion) - Create agent version
 - [`agentsDelete`](docs/sdks/agents/README.md#delete) - Delete agent
+- [`agentsDeleteVersion`](docs/sdks/agents/README.md#deleteversion) - Delete agent version
 - [`agentsGet`](docs/sdks/agents/README.md#get) - Get agent
 - [`agentsGetRun`](docs/sdks/agents/README.md#getrun) - Get agent run
 - [`agentsGetSchemas`](docs/sdks/agents/README.md#getschemas) - Get agent schemas
+- [`agentsGetVersion`](docs/sdks/agents/README.md#getversion) - Get agent version
+- [`agentsListRuns`](docs/sdks/agents/README.md#listruns) - List agent runs
+- [`agentsListVersions`](docs/sdks/agents/README.md#listversions) - List agent versions
 - [`agentsRespondToRun`](docs/sdks/agents/README.md#respondtorun) - Respond to agent run approvals
 - [`agentsSearch`](docs/sdks/agents/README.md#search) - Search agents
 - [`agentsUpdate`](docs/sdks/agents/README.md#update) - Update agent
@@ -856,10 +866,15 @@ To learn about this feature and how to get started, check
 - [`useAgentsCreateMutation`](docs/sdks/agents/README.md#create) - Create agent
 - [`useAgentsCreateRunMutation`](docs/sdks/agents/README.md#createrun) - Create agent run
 - [`useAgentsCreateRunStreamMutation`](docs/sdks/agents/README.md#createrunstream) - Create a streaming agent run
+- [`useAgentsCreateVersionMutation`](docs/sdks/agents/README.md#createversion) - Create agent version
 - [`useAgentsDeleteMutation`](docs/sdks/agents/README.md#delete) - Delete agent
+- [`useAgentsDeleteVersionMutation`](docs/sdks/agents/README.md#deleteversion) - Delete agent version
 - [`useAgentsGet`](docs/sdks/agents/README.md#get) - Get agent
 - [`useAgentsGetRun`](docs/sdks/agents/README.md#getrun) - Get agent run
 - [`useAgentsGetSchemas`](docs/sdks/agents/README.md#getschemas) - Get agent schemas
+- [`useAgentsGetVersion`](docs/sdks/agents/README.md#getversion) - Get agent version
+- [`useAgentsListRuns`](docs/sdks/agents/README.md#listruns) - List agent runs
+- [`useAgentsListVersions`](docs/sdks/agents/README.md#listversions) - List agent versions
 - [`useAgentsRespondToRunMutation`](docs/sdks/agents/README.md#respondtorun) - Respond to agent run approvals
 - [`useAgentsSearchMutation`](docs/sdks/agents/README.md#search) - Search agents
 - [`useAgentsUpdateMutation`](docs/sdks/agents/README.md#update) - Update agent
