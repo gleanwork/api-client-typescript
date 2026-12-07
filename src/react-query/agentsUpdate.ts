@@ -51,7 +51,7 @@ export type AgentsUpdateMutationError =
  * Update agent
  *
  * @remarks
- * Update and publish an agent. Supplied fields replace their saved values and omitted fields are kept.
+ * Update an agent. Supplied fields replace their saved values, and omitted fields are kept. Updates to a published agent are published. Updates to a draft agent stay in its draft until `draft` is false.
  */
 export function useAgentsUpdateMutation(
   options?: MutationHookOptions<
