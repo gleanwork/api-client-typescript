@@ -106,6 +106,24 @@ const agentsGetSchemas =
       )).then((module) => module.agentsGetSchemas(...args).$inspect()),
     )) as typeof import("../funcs/agentsGetSchemas.js").agentsGetSchemas;
 
+let agentsListRuns$module:
+  | Promise<typeof import("../funcs/agentsListRuns.js")>
+  | undefined;
+const agentsListRuns =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentsListRuns.js").agentsListRuns
+    >
+  ) =>
+    new APIPromise(
+      (agentsListRuns$module ??= import("../funcs/agentsListRuns.js").catch(
+        (error: unknown) => {
+          agentsListRuns$module = undefined;
+          throw error;
+        },
+      )).then((module) => module.agentsListRuns(...args).$inspect()),
+    )) as typeof import("../funcs/agentsListRuns.js").agentsListRuns;
+
 let agentsCreateRun$module:
   | Promise<typeof import("../funcs/agentsCreateRun.js")>
   | undefined;
@@ -175,6 +193,75 @@ const agentsRespondToRun =
         })).then((module) => module.agentsRespondToRun(...args).$inspect()),
     )) as typeof import("../funcs/agentsRespondToRun.js").agentsRespondToRun;
 
+let agentsListVersions$module:
+  | Promise<typeof import("../funcs/agentsListVersions.js")>
+  | undefined;
+const agentsListVersions =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentsListVersions.js").agentsListVersions
+    >
+  ) =>
+    new APIPromise(
+      (agentsListVersions$module ??= import("../funcs/agentsListVersions.js")
+        .catch((error: unknown) => {
+          agentsListVersions$module = undefined;
+          throw error;
+        })).then((module) => module.agentsListVersions(...args).$inspect()),
+    )) as typeof import("../funcs/agentsListVersions.js").agentsListVersions;
+
+let agentsCreateVersion$module:
+  | Promise<typeof import("../funcs/agentsCreateVersion.js")>
+  | undefined;
+const agentsCreateVersion =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentsCreateVersion.js").agentsCreateVersion
+    >
+  ) =>
+    new APIPromise(
+      (agentsCreateVersion$module ??= import("../funcs/agentsCreateVersion.js")
+        .catch((error: unknown) => {
+          agentsCreateVersion$module = undefined;
+          throw error;
+        })).then((module) => module.agentsCreateVersion(...args).$inspect()),
+    )) as typeof import("../funcs/agentsCreateVersion.js").agentsCreateVersion;
+
+let agentsGetVersion$module:
+  | Promise<typeof import("../funcs/agentsGetVersion.js")>
+  | undefined;
+const agentsGetVersion =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentsGetVersion.js").agentsGetVersion
+    >
+  ) =>
+    new APIPromise(
+      (agentsGetVersion$module ??= import("../funcs/agentsGetVersion.js").catch(
+        (error: unknown) => {
+          agentsGetVersion$module = undefined;
+          throw error;
+        },
+      )).then((module) => module.agentsGetVersion(...args).$inspect()),
+    )) as typeof import("../funcs/agentsGetVersion.js").agentsGetVersion;
+
+let agentsDeleteVersion$module:
+  | Promise<typeof import("../funcs/agentsDeleteVersion.js")>
+  | undefined;
+const agentsDeleteVersion =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentsDeleteVersion.js").agentsDeleteVersion
+    >
+  ) =>
+    new APIPromise(
+      (agentsDeleteVersion$module ??= import("../funcs/agentsDeleteVersion.js")
+        .catch((error: unknown) => {
+          agentsDeleteVersion$module = undefined;
+          throw error;
+        })).then((module) => module.agentsDeleteVersion(...args).$inspect()),
+    )) as typeof import("../funcs/agentsDeleteVersion.js").agentsDeleteVersion;
+
 let agentsCreateRunStream$module:
   | Promise<typeof import("../funcs/agentsCreateRunStream.js")>
   | undefined;
@@ -198,7 +285,7 @@ export class Agents extends ClientSDK {
    * Create agent
    *
    * @remarks
-   * Create and publish an agent from its complete definition.
+   * Create an agent from its complete definition. The agent is published unless `draft` is true.
    */
   async create(
     request: components.PlatformAgentCreateRequest,
@@ -215,7 +302,7 @@ export class Agents extends ClientSDK {
    * Search agents
    *
    * @remarks
-   * Search agents available to the authenticated user by agent name.
+   * Search agents available to the authenticated user by agent name. Results come one page at a time. When has_more is true, send next_cursor as cursor, with the same name, to get the next page.
    */
   async search(
     request: components.PlatformAgentsSearchRequest,
@@ -249,7 +336,7 @@ export class Agents extends ClientSDK {
    * Update agent
    *
    * @remarks
-   * Update and publish an agent. Supplied fields replace their saved values and omitted fields are kept.
+   * Update an agent. Supplied fields replace their saved values, and omitted fields are kept. Updates to a published agent are published. Updates to a draft agent stay in its draft until `draft` is false.
    */
   async update(
     platformAgentUpdateRequest: components.PlatformAgentUpdateRequest,
@@ -296,6 +383,27 @@ export class Agents extends ClientSDK {
       this,
       agentId,
       includeTools,
+      options,
+    ));
+  }
+
+  /**
+   * List agent runs
+   *
+   * @remarks
+   * List the authenticated user's persisted runs of an agent, newest first. Each result holds run metadata only
+   */
+  async listRuns(
+    agentId: string,
+    pageSize?: number | undefined,
+    cursor?: string | undefined,
+    options?: RequestOptions,
+  ): Promise<components.PlatformListAgentRunsResponse> {
+    return unwrapAsync(agentsListRuns(
+      this,
+      agentId,
+      pageSize,
+      cursor,
       options,
     ));
   }
@@ -374,6 +482,85 @@ export class Agents extends ClientSDK {
       this,
       platformAgentRunResponsesRequest,
       agentId,
+      options,
+    ));
+  }
+
+  /**
+   * List agent versions
+   *
+   * @remarks
+   * List saved versions of an agent, newest first. Requires permission to edit the agent.
+   */
+  async listVersions(
+    agentId: string,
+    pageSize?: number | undefined,
+    cursor?: string | undefined,
+    options?: RequestOptions,
+  ): Promise<components.PlatformAgentVersionsListResponse> {
+    return unwrapAsync(agentsListVersions(
+      this,
+      agentId,
+      pageSize,
+      cursor,
+      options,
+    ));
+  }
+
+  /**
+   * Create agent version
+   *
+   * @remarks
+   * Save a complete agent as a named version without publishing it. The agent's published definition is unchanged. When the agent already has 50 saved versions, the oldest one is deleted. Requires permission to edit the agent.
+   */
+  async createVersion(
+    platformAgentVersionCreateRequest:
+      components.PlatformAgentVersionCreateRequest,
+    agentId: string,
+    options?: RequestOptions,
+  ): Promise<components.PlatformAgentVersionGetResponse> {
+    return unwrapAsync(agentsCreateVersion(
+      this,
+      platformAgentVersionCreateRequest,
+      agentId,
+      options,
+    ));
+  }
+
+  /**
+   * Get agent version
+   *
+   * @remarks
+   * Retrieve a saved version of an agent, including the complete agent it saved.
+   */
+  async getVersion(
+    agentId: string,
+    versionId: string,
+    options?: RequestOptions,
+  ): Promise<components.PlatformAgentVersionGetResponse> {
+    return unwrapAsync(agentsGetVersion(
+      this,
+      agentId,
+      versionId,
+      options,
+    ));
+  }
+
+  /**
+   * Delete agent version
+   *
+   * @remarks
+   * Delete a saved version of an agent. The agent itself is unchanged. Requires permission to edit the agent.
+   */
+  async deleteVersion(
+    agentId: string,
+    versionId: string,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(agentsDeleteVersion(
+      this,
+      agentId,
+      versionId,
       options,
     ));
   }
