@@ -80,6 +80,14 @@ export const PlatformTriggerEventReason = {
    * A comment thread on the item was resolved.
    */
   CommentResolved: "COMMENT_RESOLVED",
+  /**
+   * A guest was added to the calendar event.
+   */
+  CalendarGuestAdded: "CALENDAR_GUEST_ADDED",
+  /**
+   * A guest was removed from the calendar event.
+   */
+  CalendarGuestRemoved: "CALENDAR_GUEST_REMOVED",
 } as const;
 /**
  * Why the event fired.
