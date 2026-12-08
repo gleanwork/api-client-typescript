@@ -31,7 +31,7 @@ import { Result } from "../types/fp.js";
  * Create agent
  *
  * @remarks
- * Create and publish an agent from its complete definition.
+ * Create an agent from its complete definition. The agent is published unless `draft` is true.
  */
 export function agentsCreate(
   client: GleanCore,
