@@ -11,9 +11,23 @@ import { PlatformAgent, PlatformAgent$inboundSchema } from "./platformagent.js";
 
 export type PlatformAgentsSearchResponse = {
   /**
-   * Agents matching the search request.
+   * Agents on this page that match the search request, ordered by created_at, oldest first, and then by agent_id. Servers that predate this field send only agents, so read agents when results is absent. Becomes required when agents is removed.
+   */
+  results?: Array<PlatformAgent> | undefined;
+  /**
+   * Deprecated. Use results, which has the same contents.
+   *
+   * @deprecated field: Deprecated on 2026-11-30, removal scheduled for 2027-07-15: Use results instead, which returns the same agents. results is the standard field for the items in Platform API list and search responses..
    */
   agents: Array<PlatformAgent>;
+  /**
+   * Whether more matching agents are available after this page.
+   */
+  has_more: boolean;
+  /**
+   * Opaque cursor for the next page; null or absent when has_more is false.
+   */
+  next_cursor?: string | null | undefined;
   /**
    * Platform-generated request ID for support correlation.
    */
@@ -27,7 +41,10 @@ export const PlatformAgentsSearchResponse$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    results: z.array(PlatformAgent$inboundSchema).optional(),
     agents: z.array(PlatformAgent$inboundSchema),
+    has_more: z.boolean(),
+    next_cursor: z.nullable(z.string()).optional(),
     request_id: z.string(),
   })
 );

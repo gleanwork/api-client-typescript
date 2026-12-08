@@ -15,7 +15,7 @@ const value: components.PlatformAgentRunWaitResponse = {
         content: [],
       },
     ],
-    status: "success",
+    status: "requires_input",
   },
   messages: [
     {
