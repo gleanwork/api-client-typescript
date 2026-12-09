@@ -17,7 +17,9 @@ import {
  */
 export type PlatformListOAuthClientsResponse = {
   /**
-   * The clients on this page, ordered by display_name and then by client_id.
+   * The clients on this page, ordered by display_name and then by client_id. Only about the first 2 KB of a name is compared, less when client_id is long, so names that share that leading part are ordered by client_id.
+   *
+   * @remarks
    */
   results: Array<PlatformOAuthClient>;
   /**

@@ -19,7 +19,7 @@ import {
 export type PlatformAgentRunWaitResponse = {
   run?: PlatformAgentRun | undefined;
   /**
-   * Messages returned by the completed run.
+   * Messages returned by the run.
    */
   messages?: Array<PlatformMessage> | undefined;
   /**
