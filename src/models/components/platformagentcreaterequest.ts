@@ -115,6 +115,12 @@ export type PlatformAgentCreateRequest = {
    * How the agent is invoked. Applies to top-level agents only.
    */
   trigger?: PlatformAgentTrigger | undefined;
+  /**
+   * Whether to save the agent as an unpublished draft instead of publishing it.
+   *
+   * @remarks
+   */
+  draft?: boolean | undefined;
 };
 
 /** @internal */
@@ -134,6 +140,7 @@ export type PlatformAgentCreateRequest$Outbound = {
   channels?: PlatformAgentChannels$Outbound | undefined;
   subagents?: Array<PlatformSubagent$Outbound> | undefined;
   trigger?: PlatformAgentTrigger$Outbound | undefined;
+  draft: boolean;
 };
 
 /** @internal */
@@ -158,6 +165,7 @@ export const PlatformAgentCreateRequest$outboundSchema: z.ZodType<
     channels: PlatformAgentChannels$outboundSchema.optional(),
     subagents: z.array(PlatformSubagent$outboundSchema).optional(),
     trigger: PlatformAgentTrigger$outboundSchema.optional(),
+    draft: z.boolean().default(false),
   })
 );
 
