@@ -5,17 +5,45 @@
 
 import * as z from "zod/v3";
 import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
+import { ClosedEnum } from "../../types/enums.js";
+
+/**
+ * Which version of the agent to return, case-insensitive. `DRAFT` returns the working draft if it exists and the caller can edit it, and otherwise the published version. Editors get a never-published agent's draft with either value. Has no effect when the response includes only the agent summary.
+ *
+ * @remarks
+ */
+export const State = {
+  Published: "PUBLISHED",
+  Draft: "DRAFT",
+} as const;
+/**
+ * Which version of the agent to return, case-insensitive. `DRAFT` returns the working draft if it exists and the caller can edit it, and otherwise the published version. Editors get a never-published agent's draft with either value. Has no effect when the response includes only the agent summary.
+ *
+ * @remarks
+ */
+export type State = ClosedEnum<typeof State>;
 
 export type PlatformAgentsGetRequest = {
   /**
    * ID of the agent to retrieve.
    */
   agent_id: string;
+  /**
+   * Which version of the agent to return, case-insensitive. `DRAFT` returns the working draft if it exists and the caller can edit it, and otherwise the published version. Editors get a never-published agent's draft with either value. Has no effect when the response includes only the agent summary.
+   *
+   * @remarks
+   */
+  state?: State | undefined;
 };
+
+/** @internal */
+export const State$outboundSchema: z.ZodNativeEnum<typeof State> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(State));
 
 /** @internal */
 export type PlatformAgentsGetRequest$Outbound = {
   agent_id: string;
+  state: string;
 };
 
 /** @internal */
@@ -26,6 +54,7 @@ export const PlatformAgentsGetRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     agent_id: z.string(),
+    state: State$outboundSchema.default("PUBLISHED"),
   })
 );
 

@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod/v3";
+import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
@@ -27,82 +28,17 @@ import {
   ChatMessageFragment$Outbound,
   ChatMessageFragment$outboundSchema,
 } from "./chatmessagefragment.js";
+import {
+  MessageType,
+  MessageType$inboundSchema,
+  MessageType$outboundSchema,
+} from "./messagetype.js";
 
 export const Author = {
   User: "USER",
   GleanAi: "GLEAN_AI",
 } as const;
 export type Author = OpenEnum<typeof Author>;
-
-/**
- * Semantically groups content of a certain type. It can be used for purposes such as differential UI treatment. USER authored messages should be of type CONTENT and do not need `messageType` specified.
- */
-export const MessageType = {
-  /**
-   * An intermediate state message for progress updates.
-   */
-  Update: "UPDATE",
-  /**
-   * A user query or response message.
-   */
-  Content: "CONTENT",
-  /**
-   * A message providing context in addition to the user query.
-   */
-  Context: "CONTEXT",
-  /**
-   * Control signal for message streaming.
-   */
-  Control: "CONTROL",
-  /**
-   * Control signal indicating the start of a message stream.
-   */
-  ControlStart: "CONTROL_START",
-  /**
-   * Control signal indicating the end of a message stream.
-   */
-  ControlFinish: "CONTROL_FINISH",
-  /**
-   * Control signal indicating the message stream was cancelled.
-   */
-  ControlCancel: "CONTROL_CANCEL",
-  /**
-   * Indicates the message streaming needed to be retried.
-   */
-  ControlRetry: "CONTROL_RETRY",
-  /**
-   * Fallback control signal for unrecognized control types.
-   */
-  ControlUnknown: "CONTROL_UNKNOWN",
-  /**
-   * A debug message. Strictly used internally.
-   */
-  Debug: "DEBUG",
-  /**
-   * A debug message to be used while debugging Action creation.
-   */
-  DebugExternal: "DEBUG_EXTERNAL",
-  /**
-   * A message that describes an error while processing the request.
-   */
-  Error: "ERROR",
-  /**
-   * A heading message used to distinguish different sections of the holistic response.
-   */
-  Heading: "HEADING",
-  /**
-   * A warning message to be shown to the user.
-   */
-  Warning: "WARNING",
-  /**
-   * A message used to for server-side tool auth/use, for request and response.
-   */
-  ServerTool: "SERVER_TOOL",
-} as const;
-/**
- * Semantically groups content of a certain type. It can be used for purposes such as differential UI treatment. USER authored messages should be of type CONTENT and do not need `messageType` specified.
- */
-export type MessageType = OpenEnum<typeof MessageType>;
 
 /**
  * A message that is rendered as one coherent unit with one given sender.
@@ -140,9 +76,9 @@ export type ChatMessage = {
    */
   messageTrackingToken?: string | undefined;
   /**
-   * Semantically groups content of a certain type. It can be used for purposes such as differential UI treatment. USER authored messages should be of type CONTENT and do not need `messageType` specified.
+   * Semantic type of a chat message.
    */
-  messageType?: MessageType | undefined;
+  MessageType?: MessageType | undefined;
   /**
    * Signals there are additional response fragments incoming.
    *
@@ -157,19 +93,6 @@ export const Author$inboundSchema: z.ZodType<Author, z.ZodTypeDef, unknown> =
 /** @internal */
 export const Author$outboundSchema: z.ZodType<string, z.ZodTypeDef, Author> =
   /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(Author));
-
-/** @internal */
-export const MessageType$inboundSchema: z.ZodType<
-  MessageType,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(MessageType));
-/** @internal */
-export const MessageType$outboundSchema: z.ZodType<
-  string,
-  z.ZodTypeDef,
-  MessageType
-> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(MessageType));
 
 /** @internal */
 export const ChatMessage$inboundSchema: z.ZodType<
@@ -188,6 +111,10 @@ export const ChatMessage$inboundSchema: z.ZodType<
     messageTrackingToken: z.string().optional(),
     messageType: MessageType$inboundSchema.default("CONTENT"),
     hasMoreFragments: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "messageType": "MessageType",
+    });
   })
 );
 /** @internal */
@@ -219,8 +146,12 @@ export const ChatMessage$outboundSchema: z.ZodType<
     ts: z.string().optional(),
     messageId: z.string().optional(),
     messageTrackingToken: z.string().optional(),
-    messageType: MessageType$outboundSchema.default("CONTENT"),
+    MessageType: MessageType$outboundSchema.default("CONTENT"),
     hasMoreFragments: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      MessageType: "messageType",
+    });
   })
 );
 

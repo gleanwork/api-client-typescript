@@ -55,6 +55,7 @@ export const FeedbackCategory = {
   Summary: "SUMMARY",
   General: "GENERAL",
   Prism: "PRISM",
+  Gerald: "GERALD",
   Prompts: "PROMPTS",
 } as const;
 /**
