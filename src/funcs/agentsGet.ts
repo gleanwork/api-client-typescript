@@ -4,7 +4,7 @@
  */
 
 import { GleanCore } from "../core.js";
-import { encodeSimple } from "../lib/encodings.js";
+import { encodeFormQuery, encodeSimple } from "../lib/encodings.js";
 import { matchStatusCode } from "../lib/http.js";
 import * as M from "../lib/matchers.js";
 import { compactMap } from "../lib/primitives.js";
@@ -36,6 +36,7 @@ import { Result } from "../types/fp.js";
 export function agentsGet(
   client: GleanCore,
   agentId: string,
+  state?: operations.State | undefined,
   options?: RequestOptions,
 ): APIPromise<
   Result<
@@ -54,6 +55,7 @@ export function agentsGet(
   return new APIPromise($do(
     client,
     agentId,
+    state,
     options,
   ));
 }
@@ -61,6 +63,7 @@ export function agentsGet(
 async function $do(
   client: GleanCore,
   agentId: string,
+  state?: operations.State | undefined,
   options?: RequestOptions,
 ): Promise<
   [
@@ -81,6 +84,7 @@ async function $do(
 > {
   const input: operations.PlatformAgentsGetRequest = {
     agent_id: agentId,
+    state: state,
   };
 
   const parsed = safeParse(
@@ -105,6 +109,10 @@ async function $do(
     return [pathResult, { status: "invalid" }];
   }
   const path = pathResult.value;
+
+  const query = encodeFormQuery({
+    "state": payload.state,
+  });
 
   const headers = new Headers(compactMap({
     Accept: "application/json",
@@ -135,6 +143,7 @@ async function $do(
     baseURL: options?.serverURL,
     path: path,
     headers: headers,
+    query: query,
     body: body,
     userAgent: client._options.userAgent,
     timeoutMs: options?.timeoutMs || client._options.timeoutMs || -1,
