@@ -11,11 +11,23 @@ export type PlatformAgentsSearchRequest = {
    * Case-insensitive substring to match against agent names. If omitted or empty, no name filter is applied.
    */
   name?: string | undefined;
+  /**
+   * Maximum number of agents to return. Defaults to 100. Maximum is 100.
+   */
+  page_size?: number | undefined;
+  /**
+   * Opaque pagination cursor from a previous response. Send the same name that the previous request used.
+   *
+   * @remarks
+   */
+  cursor?: string | undefined;
 };
 
 /** @internal */
 export type PlatformAgentsSearchRequest$Outbound = {
   name?: string | undefined;
+  page_size: number;
+  cursor?: string | undefined;
 };
 
 /** @internal */
@@ -26,6 +38,8 @@ export const PlatformAgentsSearchRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     name: z.string().optional(),
+    page_size: z.number().int().default(100),
+    cursor: z.string().optional(),
   })
 );
 
