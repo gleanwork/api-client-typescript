@@ -9,14 +9,19 @@ import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
 /**
- * Status of the agent run.
+ * Status of the agent run. `requires_input` means the run paused for user input; continue it by creating a run with `USER` messages and this run's `metadata.chat_session_id`. Tool approval pauses require DURABLE execution.
+ *
+ * @remarks
  */
 export const PlatformAgentExecutionStatus = {
   Error: "error",
   Success: "success",
+  RequiresInput: "requires_input",
 } as const;
 /**
- * Status of the agent run.
+ * Status of the agent run. `requires_input` means the run paused for user input; continue it by creating a run with `USER` messages and this run's `metadata.chat_session_id`. Tool approval pauses require DURABLE execution.
+ *
+ * @remarks
  */
 export type PlatformAgentExecutionStatus = OpenEnum<
   typeof PlatformAgentExecutionStatus

@@ -52,7 +52,7 @@ import {
 } from "./platformsubagent.js";
 
 /**
- * Agent fields to change. At least one field is required. Each supplied field replaces its saved value, and arrays and objects are replaced whole. Omitted fields keep their saved values. Send an empty string or array to clear a field, `{}` to clear `channels` or reset `model` to defaults, and `null` to turn off Glean Search. `use_agent_identity` is set at creation and cannot be changed.
+ * Agent fields to change. At least one field is required. Each supplied field replaces its saved value, and arrays and objects are replaced whole. Omitted fields keep their saved values. Send an empty string or array to clear a field where allowed, `{}` to clear `channels` or reset `model` to defaults, and `null` to turn off Glean Search. `use_agent_identity` is set at creation and cannot be changed.
  *
  * @remarks
  */
@@ -117,6 +117,12 @@ export type PlatformAgentUpdateRequest = {
    * How the agent is invoked. Applies to top-level agents only.
    */
   trigger?: PlatformAgentTrigger | undefined;
+  /**
+   * Set true to save the update as a draft or false to publish the update. If omitted, never-published agents stay in draft and previously published agents are published.
+   *
+   * @remarks
+   */
+  draft?: boolean | undefined;
 };
 
 /** @internal */
@@ -138,6 +144,7 @@ export type PlatformAgentUpdateRequest$Outbound = {
   channels?: PlatformAgentChannels$Outbound | undefined;
   subagents?: Array<PlatformSubagent$Outbound> | undefined;
   trigger?: PlatformAgentTrigger$Outbound | undefined;
+  draft?: boolean | undefined;
 };
 
 /** @internal */
@@ -162,6 +169,7 @@ export const PlatformAgentUpdateRequest$outboundSchema: z.ZodType<
     channels: PlatformAgentChannels$outboundSchema.optional(),
     subagents: z.array(PlatformSubagent$outboundSchema).optional(),
     trigger: PlatformAgentTrigger$outboundSchema.optional(),
+    draft: z.boolean().optional(),
   })
 );
 

@@ -5,22 +5,43 @@
 
 import * as z from "zod/v3";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
-/**
- * Information about a team's email
- */
+export const TeamEmailType = {
+  Primary: "PRIMARY",
+  Secondary: "SECONDARY",
+  Oncall: "ONCALL",
+  Other: "OTHER",
+} as const;
+export type TeamEmailType = OpenEnum<typeof TeamEmailType>;
+
 export type TeamEmail = {
   /**
    * An email address
    */
-  email: string;
+  email?: string | undefined;
+  type?: TeamEmailType | undefined;
   /**
-   * An enum of `PRIMARY`, `SECONDARY`, `ONCALL`, `OTHER`
+   * true iff the email was manually added by a user from within Glean (aka not from the original data source)
    */
-  type?: string | undefined;
+  isUserGenerated?: boolean | undefined;
 };
+
+/** @internal */
+export const TeamEmailType$inboundSchema: z.ZodType<
+  TeamEmailType,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(TeamEmailType));
+/** @internal */
+export const TeamEmailType$outboundSchema: z.ZodType<
+  string,
+  z.ZodTypeDef,
+  TeamEmailType
+> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(TeamEmailType));
 
 /** @internal */
 export const TeamEmail$inboundSchema: z.ZodType<
@@ -29,14 +50,16 @@ export const TeamEmail$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    email: z.string(),
-    type: z.string().default("OTHER"),
+    email: z.string().optional(),
+    type: TeamEmailType$inboundSchema.default("OTHER"),
+    isUserGenerated: z.boolean().optional(),
   })
 );
 /** @internal */
 export type TeamEmail$Outbound = {
-  email: string;
+  email?: string | undefined;
   type: string;
+  isUserGenerated?: boolean | undefined;
 };
 
 /** @internal */
@@ -46,8 +69,9 @@ export const TeamEmail$outboundSchema: z.ZodType<
   TeamEmail
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    email: z.string(),
-    type: z.string().default("OTHER"),
+    email: z.string().optional(),
+    type: TeamEmailType$outboundSchema.default("OTHER"),
+    isUserGenerated: z.boolean().optional(),
   })
 );
 
