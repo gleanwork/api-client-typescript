@@ -31,7 +31,7 @@ import { Result } from "../types/fp.js";
  * Search agents
  *
  * @remarks
- * Search agents available to the authenticated user by agent name.
+ * Search agents available to the authenticated user by agent name. Results come one page at a time. When has_more is true, send next_cursor as cursor, with the same name, to get the next page.
  */
 export function agentsSearch(
   client: GleanCore,

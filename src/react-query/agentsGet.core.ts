@@ -13,6 +13,7 @@ import { agentsGet } from "../funcs/agentsGet.js";
 import { combineSignals } from "../lib/primitives.js";
 import { RequestOptions } from "../lib/sdks.js";
 import * as components from "../models/components/index.js";
+import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
 export type AgentsGetQueryData = components.PlatformAgentGetResponse;
 
@@ -20,12 +21,14 @@ export function prefetchAgentsGet(
   queryClient: QueryClient,
   client$: GleanCore,
   agentId: string,
+  state?: operations.State | undefined,
   options?: RequestOptions,
 ): Promise<void> {
   return queryClient.prefetchQuery({
     ...buildAgentsGetQuery(
       client$,
       agentId,
+      state,
       options,
     ),
   });
@@ -34,13 +37,14 @@ export function prefetchAgentsGet(
 export function buildAgentsGetQuery(
   client$: GleanCore,
   agentId: string,
+  state?: operations.State | undefined,
   options?: RequestOptions,
 ): {
   queryKey: QueryKey;
   queryFn: (context: QueryFunctionContext) => Promise<AgentsGetQueryData>;
 } {
   return {
-    queryKey: queryKeyAgentsGet(agentId),
+    queryKey: queryKeyAgentsGet(agentId, { state }),
     queryFn: async function agentsGetQueryFn(ctx): Promise<AgentsGetQueryData> {
       const sig = combineSignals(
         ctx.signal,
@@ -56,12 +60,16 @@ export function buildAgentsGetQuery(
       return unwrapAsync(agentsGet(
         client$,
         agentId,
+        state,
         mergedOptions,
       ));
     },
   };
 }
 
-export function queryKeyAgentsGet(agentId: string): QueryKey {
-  return ["@gleanwork/api-client", "agents", "get", agentId];
+export function queryKeyAgentsGet(
+  agentId: string,
+  parameters: { state?: operations.State | undefined },
+): QueryKey {
+  return ["@gleanwork/api-client", "agents", "get", agentId, parameters];
 }

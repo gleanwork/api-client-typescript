@@ -51,7 +51,7 @@ export type AgentsUpdateMutationError =
  * Update agent
  *
  * @remarks
- * Update and publish an agent. Supplied fields replace their saved values and omitted fields are kept.
+ * Update an agent. Draft saves use the working draft, or the published definition if no draft exists. Publishing uses the published definition, or the draft of a never-published agent, and replaces the working draft with the result. Omitted fields are kept from the selected version. Returns the saved definition.
  */
 export function useAgentsUpdateMutation(
   options?: MutationHookOptions<

@@ -22,6 +22,7 @@ import {
 import * as errors from "../models/errors/index.js";
 import { ResponseValidationError } from "../models/errors/responsevalidationerror.js";
 import { SDKValidationError } from "../models/errors/sdkvalidationerror.js";
+import * as operations from "../models/operations/index.js";
 import { useGleanContext } from "./_context.js";
 import {
   QueryHookOptions,
@@ -60,6 +61,7 @@ export type AgentsGetQueryError =
  */
 export function useAgentsGet(
   agentId: string,
+  state?: operations.State | undefined,
   options?: QueryHookOptions<AgentsGetQueryData, AgentsGetQueryError>,
 ): UseQueryResult<AgentsGetQueryData, AgentsGetQueryError> {
   const client = useGleanContext();
@@ -67,6 +69,7 @@ export function useAgentsGet(
     ...buildAgentsGetQuery(
       client,
       agentId,
+      state,
       options,
     ),
     ...options,
@@ -81,6 +84,7 @@ export function useAgentsGet(
  */
 export function useAgentsGetSuspense(
   agentId: string,
+  state?: operations.State | undefined,
   options?: SuspenseQueryHookOptions<AgentsGetQueryData, AgentsGetQueryError>,
 ): UseSuspenseQueryResult<AgentsGetQueryData, AgentsGetQueryError> {
   const client = useGleanContext();
@@ -88,6 +92,7 @@ export function useAgentsGetSuspense(
     ...buildAgentsGetQuery(
       client,
       agentId,
+      state,
       options,
     ),
     ...options,
@@ -96,7 +101,10 @@ export function useAgentsGetSuspense(
 
 export function setAgentsGetData(
   client: QueryClient,
-  queryKeyBase: [agentId: string],
+  queryKeyBase: [
+    agentId: string,
+    parameters: { state?: operations.State | undefined },
+  ],
   data: AgentsGetQueryData,
 ): AgentsGetQueryData | undefined {
   const key = queryKeyAgentsGet(...queryKeyBase);
@@ -106,7 +114,9 @@ export function setAgentsGetData(
 
 export function invalidateAgentsGet(
   client: QueryClient,
-  queryKeyBase: TupleToPrefixes<[agentId: string]>,
+  queryKeyBase: TupleToPrefixes<
+    [agentId: string, parameters: { state?: operations.State | undefined }]
+  >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {
   return client.invalidateQueries({

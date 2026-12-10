@@ -14,8 +14,14 @@ import { clientAgentsUpdate } from "../funcs/clientAgentsUpdate.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as components from "../models/components/index.js";
 import { unwrapAsync } from "../types/fp.js";
+import { Guardrails } from "./guardrails.js";
 
 export class ClientAgents extends ClientSDK {
+  private _guardrails?: Guardrails;
+  get guardrails(): Guardrails {
+    return (this._guardrails ??= new Guardrails(this._options));
+  }
+
   /**
    * Create an agent
    *
