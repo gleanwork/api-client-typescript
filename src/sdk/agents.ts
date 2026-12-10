@@ -7,10 +7,15 @@ import { agentsCancelRun } from "../funcs/agentsCancelRun.js";
 import { agentsCreate } from "../funcs/agentsCreate.js";
 import { agentsCreateRun } from "../funcs/agentsCreateRun.js";
 import { agentsCreateRunStream } from "../funcs/agentsCreateRunStream.js";
+import { agentsCreateVersion } from "../funcs/agentsCreateVersion.js";
 import { agentsDelete } from "../funcs/agentsDelete.js";
+import { agentsDeleteVersion } from "../funcs/agentsDeleteVersion.js";
 import { agentsGet } from "../funcs/agentsGet.js";
 import { agentsGetRun } from "../funcs/agentsGetRun.js";
 import { agentsGetSchemas } from "../funcs/agentsGetSchemas.js";
+import { agentsGetVersion } from "../funcs/agentsGetVersion.js";
+import { agentsListRuns } from "../funcs/agentsListRuns.js";
+import { agentsListVersions } from "../funcs/agentsListVersions.js";
 import { agentsRespondToRun } from "../funcs/agentsRespondToRun.js";
 import { agentsSearch } from "../funcs/agentsSearch.js";
 import { agentsUpdate } from "../funcs/agentsUpdate.js";
@@ -25,7 +30,7 @@ export class Agents extends ClientSDK {
    * Create agent
    *
    * @remarks
-   * Create and publish an agent from its complete definition.
+   * Create an agent from its complete definition. The agent is published unless `draft` is true.
    */
   async create(
     request: components.PlatformAgentCreateRequest,
@@ -42,7 +47,7 @@ export class Agents extends ClientSDK {
    * Search agents
    *
    * @remarks
-   * Search agents available to the authenticated user by agent name.
+   * Search agents available to the authenticated user by agent name. Results come one page at a time. When has_more is true, send next_cursor as cursor, with the same name, to get the next page.
    */
   async search(
     request: components.PlatformAgentsSearchRequest,
@@ -63,11 +68,13 @@ export class Agents extends ClientSDK {
    */
   async get(
     agentId: string,
+    state?: operations.State | undefined,
     options?: RequestOptions,
   ): Promise<components.PlatformAgentGetResponse> {
     return unwrapAsync(agentsGet(
       this,
       agentId,
+      state,
       options,
     ));
   }
@@ -76,7 +83,7 @@ export class Agents extends ClientSDK {
    * Update agent
    *
    * @remarks
-   * Update and publish an agent. Supplied fields replace their saved values and omitted fields are kept.
+   * Update an agent. Draft saves use the working draft, or the published definition if no draft exists. Publishing uses the published definition, or the draft of a never-published agent, and replaces the working draft with the result. Omitted fields are kept from the selected version. Returns the saved definition.
    */
   async update(
     platformAgentUpdateRequest: components.PlatformAgentUpdateRequest,
@@ -123,6 +130,27 @@ export class Agents extends ClientSDK {
       this,
       agentId,
       includeTools,
+      options,
+    ));
+  }
+
+  /**
+   * List agent runs
+   *
+   * @remarks
+   * List the authenticated user's persisted runs of an agent, newest first. Each result holds run metadata only
+   */
+  async listRuns(
+    agentId: string,
+    pageSize?: number | undefined,
+    cursor?: string | undefined,
+    options?: RequestOptions,
+  ): Promise<components.PlatformListAgentRunsResponse> {
+    return unwrapAsync(agentsListRuns(
+      this,
+      agentId,
+      pageSize,
+      cursor,
       options,
     ));
   }
@@ -201,6 +229,85 @@ export class Agents extends ClientSDK {
       this,
       platformAgentRunResponsesRequest,
       agentId,
+      options,
+    ));
+  }
+
+  /**
+   * List agent versions
+   *
+   * @remarks
+   * List saved versions of an agent, newest first. Requires permission to edit the agent.
+   */
+  async listVersions(
+    agentId: string,
+    pageSize?: number | undefined,
+    cursor?: string | undefined,
+    options?: RequestOptions,
+  ): Promise<components.PlatformAgentVersionsListResponse> {
+    return unwrapAsync(agentsListVersions(
+      this,
+      agentId,
+      pageSize,
+      cursor,
+      options,
+    ));
+  }
+
+  /**
+   * Create agent version
+   *
+   * @remarks
+   * Save a complete agent as a named version without publishing it. The agent's published definition is unchanged. When the agent already has 50 saved versions, the oldest one is deleted. Requires permission to edit the agent.
+   */
+  async createVersion(
+    platformAgentVersionCreateRequest:
+      components.PlatformAgentVersionCreateRequest,
+    agentId: string,
+    options?: RequestOptions,
+  ): Promise<components.PlatformAgentVersionGetResponse> {
+    return unwrapAsync(agentsCreateVersion(
+      this,
+      platformAgentVersionCreateRequest,
+      agentId,
+      options,
+    ));
+  }
+
+  /**
+   * Get agent version
+   *
+   * @remarks
+   * Retrieve a saved version of an agent, including the complete agent it saved.
+   */
+  async getVersion(
+    agentId: string,
+    versionId: string,
+    options?: RequestOptions,
+  ): Promise<components.PlatformAgentVersionGetResponse> {
+    return unwrapAsync(agentsGetVersion(
+      this,
+      agentId,
+      versionId,
+      options,
+    ));
+  }
+
+  /**
+   * Delete agent version
+   *
+   * @remarks
+   * Delete a saved version of an agent. The agent itself is unchanged. Requires permission to edit the agent.
+   */
+  async deleteVersion(
+    agentId: string,
+    versionId: string,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(agentsDeleteVersion(
+      this,
+      agentId,
+      versionId,
       options,
     ));
   }

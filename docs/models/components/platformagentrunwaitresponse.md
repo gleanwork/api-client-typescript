@@ -14,7 +14,7 @@ let value: PlatformAgentRunWaitResponse = {
         content: [],
       },
     ],
-    status: "success",
+    status: "requires_input",
   },
   messages: [
     {
@@ -31,5 +31,5 @@ let value: PlatformAgentRunWaitResponse = {
 | Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
 | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | `run`                                                                      | [components.PlatformAgentRun](../../models/components/platformagentrun.md) | :heavy_minus_sign:                                                         | N/A                                                                        |
-| `messages`                                                                 | [components.PlatformMessage](../../models/components/platformmessage.md)[] | :heavy_minus_sign:                                                         | Messages returned by the completed run.                                    |
+| `messages`                                                                 | [components.PlatformMessage](../../models/components/platformmessage.md)[] | :heavy_minus_sign:                                                         | Messages returned by the run.                                              |
 | `requestId`                                                                | *string*                                                                   | :heavy_check_mark:                                                         | Platform-generated request ID for support correlation.                     |

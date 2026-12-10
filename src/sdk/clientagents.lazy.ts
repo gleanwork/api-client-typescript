@@ -7,6 +7,7 @@ import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as components from "../models/components/index.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
+import { Guardrails } from "./guardrails.lazy.js";
 
 let clientAgentsCreate$module:
   | Promise<typeof import("../funcs/clientAgentsCreate.js")>
@@ -152,6 +153,11 @@ const clientAgentsRun =
     )) as typeof import("../funcs/clientAgentsRun.js").clientAgentsRun;
 
 export class ClientAgents extends ClientSDK {
+  private _guardrails?: Guardrails;
+  get guardrails(): Guardrails {
+    return (this._guardrails ??= new Guardrails(this._options));
+  }
+
   /**
    * Create an agent
    *

@@ -216,3 +216,61 @@ test("Agents Platform Agents Update", async () => {
   }, "{agent_id}");
   expect(result).toBeDefined();
 });
+
+test("Agents Platform Agents List Runs", async () => {
+  const testHttpClient = createTestHTTPClient("platform-agents-list-runs");
+
+  const glean = new Glean({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    apiToken: process.env["GLEAN_API_TOKEN"] ?? "value",
+  });
+
+  const result = await glean.agents.listRuns("{agent_id}");
+  expect(result).toBeDefined();
+});
+
+test("Agents Platform Agents List Versions", async () => {
+  const testHttpClient = createTestHTTPClient("platform-agents-list-versions");
+
+  const glean = new Glean({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    apiToken: process.env["GLEAN_API_TOKEN"] ?? "value",
+  });
+
+  const result = await glean.agents.listVersions("{agent_id}");
+  expect(result).toBeDefined();
+});
+
+test("Agents Platform Agents Create Version", async () => {
+  const testHttpClient = createTestHTTPClient("platform-agents-create-version");
+
+  const glean = new Glean({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    apiToken: process.env["GLEAN_API_TOKEN"] ?? "value",
+  });
+
+  const result = await glean.agents.createVersion({
+    display_name: "Caterina.Walsh",
+    agent: {
+      name: "HR Policy Agent",
+      instructions: "Answer employee questions about HR policies and benefits.",
+    },
+  }, "{agent_id}");
+  expect(result).toBeDefined();
+});
+
+test("Agents Platform Agents Get Version", async () => {
+  const testHttpClient = createTestHTTPClient("platform-agents-get-version");
+
+  const glean = new Glean({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    apiToken: process.env["GLEAN_API_TOKEN"] ?? "value",
+  });
+
+  const result = await glean.agents.getVersion("{agent_id}", "{version_id}");
+  expect(result).toBeDefined();
+});
