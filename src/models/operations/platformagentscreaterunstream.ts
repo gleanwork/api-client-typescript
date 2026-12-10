@@ -38,13 +38,15 @@ export type PlatformAgentsCreateRunStreamRequestBody = {
    */
   input?: { [k: string]: any } | undefined;
   /**
-   * Messages to pass to the agent. When provided, the array MUST contain at least one message and each message MUST specify a valid `role` and non-empty `content`.
+   * Messages to pass to the agent, ordered from oldest to newest, so the last message is the most recent. When provided, the array MUST contain at least one message and each message MUST specify a valid `role` and non-empty `content`. Messages other than `USER` messages cannot be combined with `metadata.chat_session_id`. The most recent message should be a `USER` message.
    *
    * @remarks
    */
   messages?: Array<components.PlatformMessageInput> | undefined;
   /**
-   * Metadata to pass to the agent.
+   * Metadata to pass to the agent. Set `chat_session_id` to a value returned in a previous run's `metadata` to continue that conversation; it accepts only `USER` messages and is not supported in DURABLE mode.
+   *
+   * @remarks
    */
   metadata?: { [k: string]: any } | undefined;
   stream?: true | undefined;

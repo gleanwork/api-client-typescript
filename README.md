@@ -303,10 +303,15 @@ For more information on obtaining the appropriate token type, please contact you
 * [update](docs/sdks/agents/README.md#update) - Update agent
 * [delete](docs/sdks/agents/README.md#delete) - Delete agent
 * [getSchemas](docs/sdks/agents/README.md#getschemas) - Get agent schemas
+* [listRuns](docs/sdks/agents/README.md#listruns) - List agent runs
 * [createRun](docs/sdks/agents/README.md#createrun) - Create agent run
 * [getRun](docs/sdks/agents/README.md#getrun) - Get agent run
 * [cancelRun](docs/sdks/agents/README.md#cancelrun) - Cancel an agent run
 * [respondToRun](docs/sdks/agents/README.md#respondtorun) - Respond to agent run approvals
+* [listVersions](docs/sdks/agents/README.md#listversions) - List agent versions
+* [createVersion](docs/sdks/agents/README.md#createversion) - Create agent version
+* [getVersion](docs/sdks/agents/README.md#getversion) - Get agent version
+* [deleteVersion](docs/sdks/agents/README.md#deleteversion) - Delete agent version
 * [createRunStream](docs/sdks/agents/README.md#createrunstream) - Create a streaming agent run
 
 ### [Anonymousauthtokens](docs/sdks/anonymousauthtokens/README.md)
@@ -336,6 +341,13 @@ For more information on obtaining the appropriate token type, please contact you
 * [~~list~~](docs/sdks/clientagents/README.md#list) - Search agents :warning: **Deprecated**
 * [~~runStream~~](docs/sdks/clientagents/README.md#runstream) - Create an agent run and stream the response :warning: **Deprecated**
 * [~~run~~](docs/sdks/clientagents/README.md#run) - Create an agent run and wait for the response :warning: **Deprecated**
+
+#### [Client.Agents.Guardrails.Violations](docs/sdks/violations/README.md)
+
+* [create](docs/sdks/violations/README.md#create) - Creates guardrails violations export
+* [list](docs/sdks/violations/README.md#list) - Lists guardrails violations exports
+* [retrieve](docs/sdks/violations/README.md#retrieve) - Gets guardrails violations export
+* [download](docs/sdks/violations/README.md#download) - Downloads guardrails violations export
 
 ### [Client.Announcements](docs/sdks/announcements/README.md)
 
@@ -632,10 +644,15 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`agentsCreate`](docs/sdks/agents/README.md#create) - Create agent
 - [`agentsCreateRun`](docs/sdks/agents/README.md#createrun) - Create agent run
 - [`agentsCreateRunStream`](docs/sdks/agents/README.md#createrunstream) - Create a streaming agent run
+- [`agentsCreateVersion`](docs/sdks/agents/README.md#createversion) - Create agent version
 - [`agentsDelete`](docs/sdks/agents/README.md#delete) - Delete agent
+- [`agentsDeleteVersion`](docs/sdks/agents/README.md#deleteversion) - Delete agent version
 - [`agentsGet`](docs/sdks/agents/README.md#get) - Get agent
 - [`agentsGetRun`](docs/sdks/agents/README.md#getrun) - Get agent run
 - [`agentsGetSchemas`](docs/sdks/agents/README.md#getschemas) - Get agent schemas
+- [`agentsGetVersion`](docs/sdks/agents/README.md#getversion) - Get agent version
+- [`agentsListRuns`](docs/sdks/agents/README.md#listruns) - List agent runs
+- [`agentsListVersions`](docs/sdks/agents/README.md#listversions) - List agent versions
 - [`agentsRespondToRun`](docs/sdks/agents/README.md#respondtorun) - Respond to agent run approvals
 - [`agentsSearch`](docs/sdks/agents/README.md#search) - Search agents
 - [`agentsUpdate`](docs/sdks/agents/README.md#update) - Update agent
@@ -648,6 +665,10 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`clientActivityFeedback`](docs/sdks/activity/README.md#feedback) - Report client activity
 - [`clientActivityReport`](docs/sdks/activity/README.md#report) - Report document activity
 - [`clientAgentsCreate`](docs/sdks/clientagents/README.md#create) - Create an agent
+- [`clientAgentsGuardrailsViolationsCreate`](docs/sdks/violations/README.md#create) - Creates guardrails violations export
+- [`clientAgentsGuardrailsViolationsDownload`](docs/sdks/violations/README.md#download) - Downloads guardrails violations export
+- [`clientAgentsGuardrailsViolationsList`](docs/sdks/violations/README.md#list) - Lists guardrails violations exports
+- [`clientAgentsGuardrailsViolationsRetrieve`](docs/sdks/violations/README.md#retrieve) - Gets guardrails violations export
 - [`clientAgentsImport`](docs/sdks/clientagents/README.md#import) - Import an agent
 - [`clientAgentsUpdate`](docs/sdks/clientagents/README.md#update) - Edit an agent
 - [`clientAnnouncementsCreate`](docs/sdks/announcements/README.md#create) - Create Announcement
@@ -856,10 +877,15 @@ To learn about this feature and how to get started, check
 - [`useAgentsCreateMutation`](docs/sdks/agents/README.md#create) - Create agent
 - [`useAgentsCreateRunMutation`](docs/sdks/agents/README.md#createrun) - Create agent run
 - [`useAgentsCreateRunStreamMutation`](docs/sdks/agents/README.md#createrunstream) - Create a streaming agent run
+- [`useAgentsCreateVersionMutation`](docs/sdks/agents/README.md#createversion) - Create agent version
 - [`useAgentsDeleteMutation`](docs/sdks/agents/README.md#delete) - Delete agent
+- [`useAgentsDeleteVersionMutation`](docs/sdks/agents/README.md#deleteversion) - Delete agent version
 - [`useAgentsGet`](docs/sdks/agents/README.md#get) - Get agent
 - [`useAgentsGetRun`](docs/sdks/agents/README.md#getrun) - Get agent run
 - [`useAgentsGetSchemas`](docs/sdks/agents/README.md#getschemas) - Get agent schemas
+- [`useAgentsGetVersion`](docs/sdks/agents/README.md#getversion) - Get agent version
+- [`useAgentsListRuns`](docs/sdks/agents/README.md#listruns) - List agent runs
+- [`useAgentsListVersions`](docs/sdks/agents/README.md#listversions) - List agent versions
 - [`useAgentsRespondToRunMutation`](docs/sdks/agents/README.md#respondtorun) - Respond to agent run approvals
 - [`useAgentsSearchMutation`](docs/sdks/agents/README.md#search) - Search agents
 - [`useAgentsUpdateMutation`](docs/sdks/agents/README.md#update) - Update agent
@@ -872,6 +898,10 @@ To learn about this feature and how to get started, check
 - [`useClientActivityFeedbackMutation`](docs/sdks/activity/README.md#feedback) - Report client activity
 - [`useClientActivityReportMutation`](docs/sdks/activity/README.md#report) - Report document activity
 - [`useClientAgentsCreateMutation`](docs/sdks/clientagents/README.md#create) - Create an agent
+- [`useClientAgentsGuardrailsViolationsCreateMutation`](docs/sdks/violations/README.md#create) - Creates guardrails violations export
+- [`useClientAgentsGuardrailsViolationsDownload`](docs/sdks/violations/README.md#download) - Downloads guardrails violations export
+- [`useClientAgentsGuardrailsViolationsList`](docs/sdks/violations/README.md#list) - Lists guardrails violations exports
+- [`useClientAgentsGuardrailsViolationsRetrieve`](docs/sdks/violations/README.md#retrieve) - Gets guardrails violations export
 - [`useClientAgentsImportMutation`](docs/sdks/clientagents/README.md#import) - Import an agent
 - [`useClientAgentsUpdateMutation`](docs/sdks/clientagents/README.md#update) - Edit an agent
 - [`useClientAnnouncementsCreateMutation`](docs/sdks/announcements/README.md#create) - Create Announcement
