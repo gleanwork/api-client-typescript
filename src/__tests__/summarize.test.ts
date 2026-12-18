@@ -22,8 +22,8 @@ test("Summarize Summarize", async () => {
         id: "<id>",
       },
       {
-        ugcType: "CHATS",
-        contentId: 668664,
+        ugcType: "COLLECTIONS",
+        contentId: 583083,
       },
     ],
   });
