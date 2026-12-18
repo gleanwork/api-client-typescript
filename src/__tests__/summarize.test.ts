@@ -19,11 +19,11 @@ test("Summarize Summarize", async () => {
   const result = await glean.client.documents.summarize({
     documentSpecs: [
       {
-        ugcType: "ANSWERS",
-        ugcId: "<id>",
+        id: "<id>",
       },
       {
-        url: "https://potable-pine.org",
+        ugcType: "CHATS",
+        contentId: 668664,
       },
     ],
   });
