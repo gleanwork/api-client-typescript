@@ -295,6 +295,11 @@ For more information on obtaining the appropriate token type, please contact you
 * [list](docs/sdks/clients/README.md#list) - List OAuth clients
 * [get](docs/sdks/clients/README.md#get) - Get an OAuth client
 
+### [Admin.Usage](docs/sdks/usage/README.md)
+
+* [getPools](docs/sdks/usage/README.md#getpools) - Get pooled budget settings and capacity
+* [updatePools](docs/sdks/usage/README.md#updatepools) - Update pooled budget modes, dedicated rankings, and default alerts
+
 ### [Agents](docs/sdks/agents/README.md)
 
 * [create](docs/sdks/agents/README.md#create) - Create agent
@@ -640,6 +645,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`adminIdpgroupsList`](docs/sdks/idpgroups/README.md#list) - List IdP groups
 - [`adminOauthClientsGet`](docs/sdks/clients/README.md#get) - Get an OAuth client
 - [`adminOauthClientsList`](docs/sdks/clients/README.md#list) - List OAuth clients
+- [`adminUsageGetPools`](docs/sdks/usage/README.md#getpools) - Get pooled budget settings and capacity
+- [`adminUsageUpdatePools`](docs/sdks/usage/README.md#updatepools) - Update pooled budget modes, dedicated rankings, and default alerts
 - [`agentsCancelRun`](docs/sdks/agents/README.md#cancelrun) - Cancel an agent run
 - [`agentsCreate`](docs/sdks/agents/README.md#create) - Create agent
 - [`agentsCreateRun`](docs/sdks/agents/README.md#createrun) - Create agent run
@@ -873,6 +880,8 @@ To learn about this feature and how to get started, check
 - [`useAdminIdpgroupsList`](docs/sdks/idpgroups/README.md#list) - List IdP groups
 - [`useAdminOauthClientsGet`](docs/sdks/clients/README.md#get) - Get an OAuth client
 - [`useAdminOauthClientsList`](docs/sdks/clients/README.md#list) - List OAuth clients
+- [`useAdminUsageGetPools`](docs/sdks/usage/README.md#getpools) - Get pooled budget settings and capacity
+- [`useAdminUsageUpdatePoolsMutation`](docs/sdks/usage/README.md#updatepools) - Update pooled budget modes, dedicated rankings, and default alerts
 - [`useAgentsCancelRunMutation`](docs/sdks/agents/README.md#cancelrun) - Cancel an agent run
 - [`useAgentsCreateMutation`](docs/sdks/agents/README.md#create) - Create agent
 - [`useAgentsCreateRunMutation`](docs/sdks/agents/README.md#createrun) - Create agent run

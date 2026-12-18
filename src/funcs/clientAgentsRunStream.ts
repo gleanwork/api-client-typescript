@@ -166,9 +166,9 @@ async function $do(
     | SDKValidationError
   >(
     M.text(200, z.string(), { ctype: "text/event-stream" }),
-    M.jsonErr([404, 409], errors.ErrorResponse$inboundSchema),
+    M.jsonErr(409, errors.ErrorResponse$inboundSchema),
     M.jsonErr(422, errors.UnauthorizedAgentToolsError$inboundSchema),
-    M.fail([400, 403, "4XX"]),
+    M.fail([400, 401, 403, 404, "4XX"]),
     M.fail([500, "5XX"]),
   )(response, req, { extraFields: responseFields });
   if (!result.ok) {

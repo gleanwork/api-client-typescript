@@ -16,6 +16,32 @@ export type PlatformChatCreateStreamInput =
   | string
   | Array<components.PlatformChatInputMessage>;
 
+/**
+ * Output format for the assistant text. TEXT is unconstrained. JSON_SCHEMA constrains the response to the supplied schema.
+ *
+ * @remarks
+ */
+export type PlatformChatCreateStreamFormat =
+  | components.PlatformChatTextFormat
+  | components.PlatformChatJsonSchemaFormat;
+
+/**
+ * Optional configuration for the assistant's text response. When `format.type` is `JSON_SCHEMA`, the response is constrained to the supplied JSON schema and returned in `output[*].content[*].structured_output`. A `JSON_SCHEMA` request requires `model`, and the model must report `endpoints.chat.structured_output` in GET /api/models; otherwise the request is rejected at `/text/format`. Structured output is not supported when `stream` is true.
+ *
+ * @remarks
+ */
+export type PlatformChatCreateStreamText = {
+  /**
+   * Output format for the assistant text. TEXT is unconstrained. JSON_SCHEMA constrains the response to the supplied schema.
+   *
+   * @remarks
+   */
+  format?:
+    | components.PlatformChatTextFormat
+    | components.PlatformChatJsonSchemaFormat
+    | undefined;
+};
+
 export type PlatformChatCreateStreamRequest = {
   /**
    * Either a plain string (single user turn) or a chronological array of `USER`/`ASSISTANT` messages. The final array message must be `USER`.
@@ -48,6 +74,12 @@ export type PlatformChatCreateStreamRequest = {
    * @remarks
    */
   reasoning_effort?: components.PlatformReasoningEffort | undefined;
+  /**
+   * Optional configuration for the assistant's text response. When `format.type` is `JSON_SCHEMA`, the response is constrained to the supplied JSON schema and returned in `output[*].content[*].structured_output`. A `JSON_SCHEMA` request requires `model`, and the model must report `endpoints.chat.structured_output` in GET /api/models; otherwise the request is rejected at `/text/format`. Structured output is not supported when `stream` is true.
+   *
+   * @remarks
+   */
+  text?: PlatformChatCreateStreamText | undefined;
 };
 
 /** @internal */
@@ -78,6 +110,65 @@ export function platformChatCreateStreamInputToJSON(
 }
 
 /** @internal */
+export type PlatformChatCreateStreamFormat$Outbound =
+  | components.PlatformChatTextFormat$Outbound
+  | components.PlatformChatJsonSchemaFormat$Outbound;
+
+/** @internal */
+export const PlatformChatCreateStreamFormat$outboundSchema: z.ZodType<
+  PlatformChatCreateStreamFormat$Outbound,
+  z.ZodTypeDef,
+  PlatformChatCreateStreamFormat
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    components.PlatformChatTextFormat$outboundSchema,
+    components.PlatformChatJsonSchemaFormat$outboundSchema,
+  ])
+);
+
+export function platformChatCreateStreamFormatToJSON(
+  platformChatCreateStreamFormat: PlatformChatCreateStreamFormat,
+): string {
+  return JSON.stringify(
+    PlatformChatCreateStreamFormat$outboundSchema.parse(
+      platformChatCreateStreamFormat,
+    ),
+  );
+}
+
+/** @internal */
+export type PlatformChatCreateStreamText$Outbound = {
+  format?:
+    | components.PlatformChatTextFormat$Outbound
+    | components.PlatformChatJsonSchemaFormat$Outbound
+    | undefined;
+};
+
+/** @internal */
+export const PlatformChatCreateStreamText$outboundSchema: z.ZodType<
+  PlatformChatCreateStreamText$Outbound,
+  z.ZodTypeDef,
+  PlatformChatCreateStreamText
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    format: z.union([
+      components.PlatformChatTextFormat$outboundSchema,
+      components.PlatformChatJsonSchemaFormat$outboundSchema,
+    ]).optional(),
+  })
+);
+
+export function platformChatCreateStreamTextToJSON(
+  platformChatCreateStreamText: PlatformChatCreateStreamText,
+): string {
+  return JSON.stringify(
+    PlatformChatCreateStreamText$outboundSchema.parse(
+      platformChatCreateStreamText,
+    ),
+  );
+}
+
+/** @internal */
 export type PlatformChatCreateStreamRequest$Outbound = {
   input: string | Array<components.PlatformChatInputMessage$Outbound>;
   stream: true;
@@ -85,6 +176,7 @@ export type PlatformChatCreateStreamRequest$Outbound = {
   conversation_id?: string | undefined;
   model?: string | undefined;
   reasoning_effort?: string | undefined;
+  text?: PlatformChatCreateStreamText$Outbound | undefined;
 };
 
 /** @internal */
@@ -104,6 +196,7 @@ export const PlatformChatCreateStreamRequest$outboundSchema: z.ZodType<
     model: z.string().optional(),
     reasoning_effort: components.PlatformReasoningEffort$outboundSchema
       .optional(),
+    text: z.lazy(() => PlatformChatCreateStreamText$outboundSchema).optional(),
   })
 );
 
