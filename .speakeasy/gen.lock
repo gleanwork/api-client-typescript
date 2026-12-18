@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 664aaca5-a41f-4434-8f2a-642dba92fe68
 management:
-  docChecksum: a464dbc1f68d74140ba82beaf94e37a8
+  docChecksum: a8449f596ca1261afddc3a71ae446647
   docVersion: 0.9.0
-  speakeasyVersion: 1.814.6
-  generationVersion: 2.973.6
-  releaseVersion: 0.22.2
-  configChecksum: b061efa19089ee3afdac751e8101c094
+  speakeasyVersion: 1.814.7
+  generationVersion: 2.973.8
+  releaseVersion: 0.22.3
+  configChecksum: 7c585fff7ad51fa321ec02029edfd0dc
   repoURL: https://github.com/gleanwork/api-client-typescript.git
   installationURL: https://github.com/gleanwork/api-client-typescript
   published: true
 persistentEdits:
-  generation_id: 32acfdb2-0955-48ed-8b12-ccbdefd86de8
-  pristine_commit_hash: 6cb7d5378d9e18929767c7ddefa7583f23f1b524
-  pristine_tree_hash: 2f2a0ff08091515c8d2d1434bfa6ed0524aac3f0
+  generation_id: ce49e5e8-1c93-4e98-a4c6-a0bf0be1a6b4
+  pristine_commit_hash: f33daad148ddf9e02c13b040b37dd4df72226f77
+  pristine_tree_hash: c549c6200e08576b9831bb28810372d12bbb4592
 features:
   typescript:
     acceptHeaders: 2.81.2
@@ -4703,12 +4703,12 @@ trackedFiles:
     pristine_git_object: 5a2797590d4be351d62915017d5b2a0f853537c8
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:3cda32fe722ee2536c6fdda4bd68b1214f483c3a
-    pristine_git_object: 9a1bfe6575d69722ba2bb2c8b5a361d584a7bdb4
+    last_write_checksum: sha1:75bc33ca68dc933a62cab0e46644fa6e7ca06547
+    pristine_git_object: 2c9eb4e5067d5aa61992c1af57bd34e49fd9ffc6
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:c363816ff185bda44caa012fd050b5bbefa9bc7f
-    pristine_git_object: 4187fa6d755249f1cbd3f26a8bf04824c05e9a8d
+    last_write_checksum: sha1:908646f43d3424713262f1275b037bf7334580b2
+    pristine_git_object: 003a337cd9d96727e5170261387fa7a0a13211bb
   src/__tests__/activities.test.ts:
     id: 65fa859b8f59
     last_write_checksum: sha1:756bc40095f4495bbf62739b8218bb4a559a24f2
@@ -4847,8 +4847,8 @@ trackedFiles:
     pristine_git_object: d252821b825c62856886e3ab9287181d7ef7f9de
   src/__tests__/messages.test.ts:
     id: 39e293f09219
-    last_write_checksum: sha1:c78b09c09e64da0655a3e0ecbadabe82980ef7d1
-    pristine_git_object: f390543460d7bd3c678c17579e755b9e06faac16
+    last_write_checksum: sha1:614ea7fd801e89ad1a53d01b4b5129e9501e54b2
+    pristine_git_object: 12904134bbdc280929babb05d7977adda65fc58c
   src/__tests__/mockserver/.gitignore:
     id: 4a7fc421b6b6
     last_write_checksum: sha1:228e1b05712a973948fd771323a2140a3b355ff4
@@ -9507,8 +9507,8 @@ trackedFiles:
     pristine_git_object: 80853fce6d86d20766336fb2fd27c8669cd12ca8
   src/__tests__/summarize.test.ts:
     id: 3105d6ebc7eb
-    last_write_checksum: sha1:f8b1ac06da928f5ff27c1f48119753f085864297
-    pristine_git_object: f5f3af07582f537ee59b55dc600c9219dfec9229
+    last_write_checksum: sha1:7cf19ea63c8637c030ac15e2b36ac727637af1b4
+    pristine_git_object: e0e3096493fd7bbc50b1b12d584473303567b1f7
   src/__tests__/testclient.ts:
     id: f142c080bff8
     last_write_checksum: sha1:3a38647391f52221c009a9273eebf90793b3d430
@@ -10383,8 +10383,8 @@ trackedFiles:
     pristine_git_object: 42d9739ab67c2fec0689f83777ffa5e1f875e5d5
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:f2d6963d6bb1695e9db217ae7903ccd4773359a9
-    pristine_git_object: 653921d4c4cfff671589cecb2eaaa21052bcbf9f
+    last_write_checksum: sha1:1ed08c1ec5135bfe5ae4ba62a9d4fb9c4bb2461c
+    pristine_git_object: 8f216920176a3cf2e4f7effdd3c043c126648499
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:9f7ceed155e986b115a171e9ff645533307619c6
@@ -17625,11 +17625,6 @@ generatedTests:
   downloadguardrailsviolationsexport: "2026-12-10T22:00:32Z"
   platform-admin-usage-pools-get: "2026-12-18T18:10:53Z"
   platform-admin-usage-pools-update: "2026-12-18T18:10:53Z"
-releaseNotes: |
-  ## Typescript SDK Changes:
-  * `glean.chat.create()`:  `response.output[].content[].structuredOutput` **Changed** (Breaking ⚠️)
-  * `glean.chat.resume()`:  `response.[].union(RESPONSE_COMPLETED).data.response.output[].content[].structuredOutput` **Changed** (Breaking ⚠️)
-  * `glean.chat.createStream()`:  `response.[].union(RESPONSE_COMPLETED).data.response.output[].content[].structuredOutput` **Changed** (Breaking ⚠️)
 generatedFiles:
   - .devcontainer/README.md
   - .devcontainer/devcontainer.json
