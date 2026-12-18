@@ -169,7 +169,7 @@ async function $do(
     | SDKValidationError
   >(
     M.nil(200, z.void()),
-    M.fail([400, 401, 429, "4XX"]),
+    M.fail([400, 401, 403, 429, "4XX"]),
     M.fail("5XX"),
   )(response, req);
   if (!result.ok) {

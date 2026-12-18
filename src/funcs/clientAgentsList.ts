@@ -163,7 +163,7 @@ async function $do(
   >(
     M.json(200, components.SearchAgentsResponse$inboundSchema),
     M.jsonErr([404, 422], errors.ErrorResponse$inboundSchema),
-    M.fail([400, 403, "4XX"]),
+    M.fail([400, 401, 403, "4XX"]),
     M.fail([500, "5XX"]),
   )(response, req, { extraFields: responseFields });
   if (!result.ok) {

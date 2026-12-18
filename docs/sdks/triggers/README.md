@@ -32,7 +32,7 @@ const glean = new Glean({
 
 async function run() {
   const result = await glean.triggers.create({
-    preset_id: "GITHUB_1",
+    preset_id: "github.pull_request.review_requested",
     inputs: {
       "repository": "{repository}",
     },
@@ -63,7 +63,7 @@ const glean = new GleanCore({
 
 async function run() {
   const res = await triggersCreate(glean, {
-    preset_id: "GITHUB_1",
+    preset_id: "github.pull_request.review_requested",
     inputs: {
       "repository": "{repository}",
     },

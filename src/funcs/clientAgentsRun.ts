@@ -163,7 +163,7 @@ async function $do(
   >(
     M.json(200, components.AgentRunWaitResponse$inboundSchema),
     M.jsonErr(422, errors.UnauthorizedAgentToolsError$inboundSchema),
-    M.fail([400, 403, 404, 409, "4XX"]),
+    M.fail([400, 401, 403, 404, 409, "4XX"]),
     M.fail([500, "5XX"]),
   )(response, req, { extraFields: responseFields });
   if (!result.ok) {

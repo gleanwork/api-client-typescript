@@ -7,8 +7,14 @@ import { ClientSDK } from "../lib/sdks.js";
 import { AdminAgents } from "./adminagents.lazy.js";
 import { Idpgroups } from "./idpgroups.lazy.js";
 import { Oauth } from "./oauth.lazy.js";
+import { Usage } from "./usage.lazy.js";
 
 export class Admin extends ClientSDK {
+  private _usage?: Usage;
+  get usage(): Usage {
+    return (this._usage ??= new Usage(this._options));
+  }
+
   private _oauth?: Oauth;
   get oauth(): Oauth {
     return (this._oauth ??= new Oauth(this._options));

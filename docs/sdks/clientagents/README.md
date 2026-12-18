@@ -198,10 +198,9 @@ import {
 
 ### Errors
 
-| Error Type           | Status Code          | Content Type         |
-| -------------------- | -------------------- | -------------------- |
-| errors.ErrorResponse | 404                  | application/json     |
-| errors.GleanError    | 4XX, 5XX             | \*/\*                |
+| Error Type        | Status Code       | Content Type      |
+| ----------------- | ----------------- | ----------------- |
+| errors.GleanError | 4XX, 5XX          | \*/\*             |
 
 ## update
 
@@ -392,7 +391,7 @@ import {
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| errors.ErrorResponse | 404, 422             | application/json     |
+| errors.ErrorResponse | 422                  | application/json     |
 | errors.GleanError    | 4XX, 5XX             | \*/\*                |
 
 ## import
@@ -684,7 +683,7 @@ import {
 
 | Error Type                         | Status Code                        | Content Type                       |
 | ---------------------------------- | ---------------------------------- | ---------------------------------- |
-| errors.ErrorResponse               | 404, 409                           | application/json                   |
+| errors.ErrorResponse               | 409                                | application/json                   |
 | errors.UnauthorizedAgentToolsError | 422                                | application/json                   |
 | errors.GleanError                  | 4XX, 5XX                           | \*/\*                              |
 

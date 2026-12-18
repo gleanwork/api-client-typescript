@@ -7,7 +7,7 @@ import { PlatformTriggerPresetGetResponse } from "@gleanwork/api-client/models/c
 
 let value: PlatformTriggerPresetGetResponse = {
   trigger_preset: {
-    preset_id: "GITHUB_1",
+    preset_id: "github.pull_request.review_requested",
     datasource: "github",
     display_name: "Review requested from me",
     description:
