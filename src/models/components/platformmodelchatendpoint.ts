@@ -19,6 +19,12 @@ import {
  */
 export type PlatformModelChatEndpoint = {
   /**
+   * Present and true when `POST /api/chat` accepts a `JSON_SCHEMA` text format with this model for the caller; omitted otherwise. It carries no schema limits. A deployment change, or an experiment that changes the model, provider, or route for a turn, can still reject a schema at `/text/format`.
+   *
+   * @remarks
+   */
+  structured_output?: boolean | undefined;
+  /**
    * Reasoning efforts that `POST /api/chat` accepts for this model as `reasoning_effort`, ordered from least to most. The list comes from the chat decision for the caller. `POST /api/chat` does not reject a listed effort at `/reasoning_effort`, except across a deployment change. Other request checks still apply. An empty array means that the model accepts no `reasoning_effort`. Clients must tolerate unknown values.
    *
    * @remarks
@@ -33,6 +39,7 @@ export const PlatformModelChatEndpoint$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    structured_output: z.boolean().optional(),
     reasoning_efforts: z.array(PlatformReasoningEffort$inboundSchema),
   })
 );

@@ -8,7 +8,7 @@ import { PlatformTriggerGetResponse } from "@gleanwork/api-client/models/compone
 let value: PlatformTriggerGetResponse = {
   trigger: {
     trigger_id: "trigger_test_123",
-    preset_id: "GITHUB_1",
+    preset_id: "github.pull_request.review_requested",
     description: "Reviews I am tagged on, sent to my team's review channel",
     status: "ENABLED",
     inputs: {

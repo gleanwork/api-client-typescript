@@ -17,7 +17,7 @@ test("Triggers Platform Triggers Create", async () => {
   });
 
   const result = await glean.triggers.create({
-    preset_id: "GITHUB_1",
+    preset_id: "github.pull_request.review_requested",
     inputs: {
       "repository": "{repository}",
     },

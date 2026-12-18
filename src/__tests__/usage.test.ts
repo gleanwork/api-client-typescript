@@ -3,7 +3,9 @@
  * @generated-id: f6282f30e25c
  */
 
-import { assert, it } from "vitest";
+import { assert, expect, it, test } from "vitest";
+import { Glean } from "../index.js";
+import { createTestHTTPClient } from "./testclient.js";
 
 it.skip("Usage Platform Admin Usage Settings Get", async () => {
   assert.fail(
@@ -15,4 +17,39 @@ it.skip("Usage Platform Admin Usage Settings Update", async () => {
   assert.fail(
     "incomplete test found please make sure to address the following errors: [`workflow step platform-admin-usage-settings-update.test referencing operation platform-admin-usage-settings-update not found in document`]",
   );
+});
+
+test("Usage Platform Admin Usage Pools Get", async () => {
+  const testHttpClient = createTestHTTPClient("platform-admin-usage-pools-get");
+
+  const glean = new Glean({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    apiToken: process.env["GLEAN_API_TOKEN"] ?? "value",
+  });
+
+  const result = await glean.admin.usage.getPools();
+  expect(result).toBeDefined();
+});
+
+test("Usage Platform Admin Usage Pools Update", async () => {
+  const testHttpClient = createTestHTTPClient(
+    "platform-admin-usage-pools-update",
+  );
+
+  const glean = new Glean({
+    serverURL: process.env["TEST_SERVER_URL"] ?? "http://localhost:18080",
+    httpClient: testHttpClient,
+    apiToken: process.env["GLEAN_API_TOKEN"] ?? "value",
+  });
+
+  const result = await glean.admin.usage.updatePools({
+    idp_group_updates: [
+      {
+        idp_group_id: "<id>",
+        mode: "DEDICATED",
+      },
+    ],
+  });
+  expect(result).toBeDefined();
 });

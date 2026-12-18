@@ -31,7 +31,7 @@ import { Result } from "../types/fp.js";
  * Read documents by facets
  *
  * @remarks
- * Read the documents including metadata (does not include enhanced metadata via `/documentmetadata`) macthing the given facet conditions.
+ * Read documents matching the given facet conditions, including metadata but not the enhanced metadata available through `/documentmetadata`. Reading documents by facets must be enabled for your deployment.
  */
 export function clientDocumentsRetrieveByFacets(
   client: GleanCore,

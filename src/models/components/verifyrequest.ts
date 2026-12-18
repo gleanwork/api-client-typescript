@@ -8,7 +8,7 @@ import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
- * The verification action requested.
+ * The verification action is case-insensitive and defaults to VERIFY when omitted.
  */
 export const VerifyRequestAction = {
   Verify: "VERIFY",
@@ -16,7 +16,7 @@ export const VerifyRequestAction = {
   Unverify: "UNVERIFY",
 } as const;
 /**
- * The verification action requested.
+ * The verification action is case-insensitive and defaults to VERIFY when omitted.
  */
 export type VerifyRequestAction = ClosedEnum<typeof VerifyRequestAction>;
 
@@ -26,7 +26,7 @@ export type VerifyRequest = {
    */
   documentId: string;
   /**
-   * The verification action requested.
+   * The verification action is case-insensitive and defaults to VERIFY when omitted.
    */
   action?: VerifyRequestAction | undefined;
 };

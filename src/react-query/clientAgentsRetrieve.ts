@@ -19,7 +19,6 @@ import {
   RequestTimeoutError,
   UnexpectedClientError,
 } from "../models/errors/httpclienterrors.js";
-import * as errors from "../models/errors/index.js";
 import { ResponseValidationError } from "../models/errors/responsevalidationerror.js";
 import { SDKValidationError } from "../models/errors/sdkvalidationerror.js";
 import { useGleanContext } from "./_context.js";
@@ -42,7 +41,6 @@ export {
 };
 
 export type ClientAgentsRetrieveQueryError =
-  | errors.ErrorResponse
   | GleanBaseError
   | ResponseValidationError
   | ConnectionError

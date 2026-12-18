@@ -16,7 +16,7 @@ export type ReminderRequest = {
    */
   assignee?: string | undefined;
   /**
-   * Reminder for the next verifications in terms of days. For deletion, this will be omitted.
+   * Number of days from now until the reminder is due. When omitted or 0, the reminder is due immediately. Each request adds a new reminder and leaves existing reminders in place.
    */
   remindInDays?: number | undefined;
   /**
